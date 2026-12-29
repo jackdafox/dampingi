@@ -2,7 +2,7 @@
 
 ## MVP: local booking-path prototype
 
-The user confirmed the shared sequence: psychologist profile → that psychologist’s available slots → book slot → payment → child details → link → report. The immediate UI focus is payment only. Treat this as the next UI artifact, not as a confirmed reduction of the broader product journey, until question 24 in `open-questions.md` is answered.
+The user confirmed the shared sequence: psychologist profile → that psychologist’s available slots → book slot → payment → child details → link → report. The user clarified that the next design deliverable is one payment screen; the full booking journey remains the product direction.
 
 ### In scope
 

@@ -1,6 +1,10 @@
 # Open product questions
 
-No answers are assumed. Resolve policy questions with the practice before finalizing affected flows. Priorities indicate prototype dependency, not clinical urgency.
+Resolve open policy questions with the practice before finalizing affected flows. Priorities indicate prototype dependency, not clinical urgency.
+
+## Resolved user clarification
+
+- Payment-only means one payment screen is the next design deliverable; the full booking journey remains the product direction.
 
 ## Blocking service and eligibility decisions
 
@@ -39,5 +43,4 @@ No answers are assumed. Resolve policy questions with the practice before finali
 21. What accessibility needs should be prioritized with target parents and clients?
 22. Which users can safely and appropriately participate in discovery/usability research, and what safeguards or approvals are required?
 23. What measurable outcomes and success thresholds should be used? None are supplied in the brief.
-24. Does “payment-only UI for now” mean the next design artifact is one payment screen while the end-to-end booking journey remains the product direction, or does it narrow the MVP itself to payment only?
-25. Which exact product does the brief mean by “Tumbuh Kembang”? Public results surface multiple distinct Tumbuh/child-development products; confirm the exact reference before comparing it.
+24. Which exact product does the brief mean by “Tumbuh Kembang”? Public results surface multiple distinct Tumbuh/child-development products; confirm the exact reference before comparing it.

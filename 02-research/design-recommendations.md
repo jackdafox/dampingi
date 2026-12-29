@@ -10,7 +10,7 @@ Alodokter documents reservation and confirmation conditions.[8][9] Subscription 
 
 ## Goal
 
-Help a parent verify the selected psychologist appointment, choose an approved payment method, and understand that child details come next. The rest of the booking flow remains part of the confirmed product journey; whether the whole MVP should be reduced to one screen is still open in `01-discovery/open-questions.md`.
+Help a parent verify the selected psychologist appointment, choose an approved payment method, and understand that child details come next. The user clarified that this is one payment screen within the full booking journey, not a one-screen MVP.
 
 ## Proposed information hierarchy
 
@@ -47,8 +47,7 @@ Help a parent verify the selected psychologist appointment, choose an approved p
 3. Is a selected slot held while payment is pending? If yes, for how long and what happens on failure?
 4. What are approved cancellation, rescheduling, and refund rules?
 5. What should a user see if payment succeeds but child details are not completed?
-6. Is payment-only the next screen to design, or the entire MVP scope?
-7. Which brief-named “Tumbuh Kembang” product should be used as a competitor reference, if any?
+6. Which brief-named “Tumbuh Kembang” product should be used as a competitor reference, if any?
 
 ## Handoff
 
