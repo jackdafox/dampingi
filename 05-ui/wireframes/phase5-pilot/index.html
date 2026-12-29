@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Maket HTML statis untuk tiga layar pilot DAMPINGI dengan arah visual A. Semua contoh bersifat fiktif.">
+    <title>Pratinjau layar pilot · DAMPINGI</title>
+    <style>
+      :root { color-scheme:light; font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; --canvas:#F7F6F0; --surface:#FFFDFA; --soft:#E7EFE9; --ink:#27342E; --muted:#56635D; --sage:#587668; --line:#DDE5DE; --focus:#315E59; }
+      * { box-sizing:border-box; }
+      html { min-width:320px; background:var(--canvas); }
+      body { min-width:320px; margin:0; background:var(--canvas); color:var(--ink); font-size:16px; line-height:1.5; }
+      a { color:inherit; text-underline-offset:.18em; }
+      a:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+      .site-header { display:flex; align-items:center; justify-content:space-between; gap:16px; max-width:1360px; margin:auto; padding:18px 28px; border-bottom:1px solid var(--line); }
+      .brand { font-size:13px; font-weight:750; letter-spacing:.12em; text-decoration:none; }
+      .header-note { color:var(--muted); font-size:13px; }
+      main { max-width:1360px; margin:auto; padding:34px 28px 48px; }
+      .intro { max-width:760px; margin-bottom:23px; }
+      h1 { margin:0; font-size:32px; line-height:1.2; letter-spacing:-.025em; font-weight:650; }
+      .intro p { margin:10px 0 0; color:var(--muted); }
+      .warning { display:flex; align-items:flex-start; gap:10px; max-width:760px; margin:0 0 26px; padding:12px 14px; border-radius:12px; background:var(--soft); color:var(--ink); font-size:14px; }
+      .warning svg { flex:none; margin-top:1px; color:var(--sage); }
+      .screen-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; align-items:start; }
+      .screen-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; min-height:38px; margin-bottom:9px; }
+      .screen-heading h2 { margin:0; font-size:17px; font-weight:650; }
+      .screen-heading a { color:#315E59; font-size:13px; font-weight:650; }
+      iframe { display:block; width:100%; height:1040px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+      .footnote { margin:22px 0 0; color:var(--muted); font-size:13px; }
+      @media (max-width:1100px) { .screen-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+      @media (max-width:680px) { .site-header { padding:14px 16px; } main { padding:25px 16px 36px; } h1 { font-size:27px; } .screen-grid { grid-template-columns:1fr; gap:20px; } iframe { height:980px; } }
+      @media (max-width:360px) { iframe { height:1020px; } }
+      @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <header class="site-header"><a class="brand" href="index.html">DAMPINGI</a><span class="header-note">Maket statis · arah A</span></header>
+    <main>
+      <section class="intro" aria-labelledby="page-title"><h1 id="page-title">Tiga layar untuk ditinjau</h1><p>Pratinjau visual HOME-02, SRV-02, dan BKG-01 dalam arah “Hangat dan menenangkan”. Buka satu layar sendiri melalui tautan di atas masing-masing pratinjau.</p></section>
+      <p class="warning"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Seluruh nama, layanan, tanggal, dan jadwal adalah contoh fiktif. Ini halaman HTML statis; tidak ada booking, pembayaran, atau data nyata yang diproses.</span></p>
+      <div class="screen-grid">
+        <section aria-labelledby="home-title"><div class="screen-heading"><h2 id="home-title">HOME-02 · Beranda</h2><a href="HOME-02.html">Buka layar</a></div><iframe title="Pratinjau HOME-02 — Beranda orang tua" loading="eager" src="HOME-02.html"></iframe></section>
+        <section aria-labelledby="service-title"><div class="screen-heading"><h2 id="service-title">SRV-02 · Detail layanan</h2><a href="SRV-02.html">Buka layar</a></div><iframe title="Pratinjau SRV-02 — Detail layanan" loading="lazy" src="SRV-02.html"></iframe></section>
+        <section aria-labelledby="calendar-title"><div class="screen-heading"><h2 id="calendar-title">BKG-01 · Pilih tanggal</h2><a href="BKG-01.html">Buka layar</a></div><iframe title="Pratinjau BKG-01 — Pilih tanggal" loading="lazy" src="BKG-01.html"></iframe></section>
+      </div>
+      <p class="footnote">Maket untuk review Phase 5. Kontrol yang tampak nonaktif memang belum berfungsi. Ketersediaan layanan online dan jadwal sebenarnya masih menunggu konfirmasi praktik.</p>
+    </main>
+  </body>
+</html>

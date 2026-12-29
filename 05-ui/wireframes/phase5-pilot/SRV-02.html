@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Maket statis SRV-02 DAMPINGI, arah visual A. Layanan dan kelayakan online belum dikonfirmasi.">
+    <title>SRV-02 · Detail layanan · DAMPINGI</title>
+    <style>
+      :root { color-scheme:light; font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; --canvas:#F7F6F0; --surface:#FFFDFA; --soft:#E7EFE9; --ink:#27342E; --muted:#56635D; --sage:#587668; --peach:#E9B59A; --line:#DDE5DE; --focus:#315E59; }
+      * { box-sizing:border-box; }
+      html { min-width:320px; background:var(--canvas); }
+      body { min-width:320px; min-height:100vh; margin:0; background:var(--canvas); color:var(--ink); font-size:16px; line-height:1.5; }
+      a { color:inherit; text-underline-offset:.18em; }
+      a:focus-visible,button:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+      .preview-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:390px; margin:0 auto; padding:10px 16px; border-bottom:1px solid var(--line); background:#fff; color:var(--muted); font-size:12px; }
+      .preview-bar a { font-weight:600; }
+      .screen { display:flex; flex-direction:column; width:min(100%,390px); min-height:844px; margin:0 auto; background:var(--canvas); }
+      .app-header { display:flex; align-items:center; gap:13px; min-height:62px; padding:0 20px; border-bottom:1px solid var(--line); background:var(--surface); }
+      .back-link { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; color:var(--ink); }
+      .wordmark { margin:0 0 0 auto; font-size:13px; font-weight:750; letter-spacing:.12em; }
+      main { display:flex; flex-direction:column; gap:20px; padding:24px 20px 22px; }
+      h1 { margin:0; font-size:27px; line-height:1.22; letter-spacing:-.025em; font-weight:650; }
+      .intro { margin:8px 0 0; color:var(--muted); }
+      .eligibility { display:flex; align-items:flex-start; gap:11px; padding:14px; border-radius:14px; background:var(--soft); }
+      .eligibility svg { flex:none; margin-top:2px; color:var(--sage); }
+      .eligibility strong { display:block; margin-bottom:2px; font-size:14px; }
+      .eligibility p { margin:0; color:var(--muted); font-size:14px; }
+      .section { padding-bottom:17px; border-bottom:1px solid var(--line); }
+      h2 { margin:0 0 8px; font-size:17px; line-height:1.35; font-weight:650; }
+      .section p { margin:0; color:var(--muted); }
+      .detail-list { margin:0; padding:0; list-style:none; }
+      .detail-row { display:flex; justify-content:space-between; gap:16px; padding:11px 0; border-bottom:1px solid var(--line); }
+      .detail-row:last-child { border:0; }
+      .detail-row dt { color:var(--muted); }
+      .detail-row dd { max-width:58%; margin:0; text-align:right; font-weight:600; }
+      .psychologist { display:flex; align-items:flex-start; gap:13px; }
+      .avatar { display:grid; flex:none; place-items:center; width:42px; height:42px; border-radius:50%; background:#F3E5DA; color:var(--ink); font-weight:650; }
+      .psychologist p { margin:3px 0 0; color:var(--muted); font-size:14px; }
+      .primary-action { width:100%; min-height:52px; padding:13px 16px; border:0; border-radius:12px; background:var(--sage); color:#fff; font:inherit; font-weight:650; }
+      .primary-action:disabled { background:#DDE5DE; color:#56635D; cursor:not-allowed; }
+      .action-note { margin:-12px 0 0; color:var(--muted); text-align:center; font-size:13px; }
+      .static-note { margin:0; padding:12px 0 0; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+      @media (max-width:360px) { main { gap:17px; padding-inline:16px; } }
+      @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <nav class="preview-bar" aria-label="Navigasi pratinjau"><span>Pratinjau statis · Arah A</span><a href="index.html">Semua layar</a></nav>
+    <div class="screen">
+      <header class="app-header"><a class="back-link" href="index.html" aria-label="Kembali ke semua layar pratinjau"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a><p class="wordmark">DAMPINGI</p></header>
+      <main>
+        <div><h1>Nama layanan</h1><p class="intro">Ringkasan layanan yang disetujui praktik akan tampil di sini.</p></div>
+        <aside class="eligibility" role="note"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><div><strong>Status sesi online</strong><p>Belum dikonfirmasi oleh praktik.</p></div></aside>
+        <section class="section" aria-labelledby="about-title"><h2 id="about-title">Tentang layanan</h2><p>Tujuan, cakupan, dan informasi sesi akan ditambahkan setelah dikonfirmasi praktik.</p></section>
+        <section class="section" aria-labelledby="details-title"><h2 id="details-title">Informasi layanan</h2><dl class="detail-list"><div class="detail-row"><dt>Format</dt><dd>Belum dikonfirmasi</dd></div><div class="detail-row"><dt>Durasi</dt><dd>Belum dikonfirmasi</dd></div><div class="detail-row"><dt>Biaya</dt><dd>Belum dikonfirmasi</dd></div></dl></section>
+        <section aria-labelledby="psychologist-title"><h2 id="psychologist-title">Psikolog</h2><div class="psychologist"><span class="avatar" aria-hidden="true">P</span><div><strong>[Nama psikolog]</strong><p>Profil dan kualifikasi yang disetujui praktik akan ditampilkan di sini.</p></div></div></section>
+        <button class="primary-action" type="button" disabled aria-describedby="action-note">Lihat psikolog</button>
+        <p class="action-note" id="action-note">Tindakan booking belum tersedia sampai kelayakan sesi online dikonfirmasi.</p>
+        <p class="static-note">Maket statis · bukan penawaran layanan atau ketersediaan nyata.</p>
+      </main>
+    </div>
+  </body>
+</html>

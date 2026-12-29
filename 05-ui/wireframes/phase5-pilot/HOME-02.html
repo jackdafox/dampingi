@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Maket statis HOME-02 DAMPINGI, arah visual A. Data seluruhnya fiktif.">
+    <title>HOME-02 · Beranda orang tua · DAMPINGI</title>
+    <style>
+      :root { color-scheme: light; font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; --canvas:#F7F6F0; --surface:#FFFDFA; --soft:#E7EFE9; --ink:#27342E; --muted:#56635D; --sage:#587668; --peach:#E9B59A; --line:#DDE5DE; --focus:#315E59; }
+      * { box-sizing: border-box; }
+      html { min-width: 320px; background: var(--canvas); }
+      body { min-width: 320px; min-height: 100vh; margin: 0; background: var(--canvas); color: var(--ink); font-size: 16px; line-height: 1.5; }
+      a { color: inherit; text-underline-offset: .18em; }
+      a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+      .skip-link { position:fixed; top:8px; left:8px; z-index:10; padding:9px 12px; border-radius:8px; background:var(--ink); color:#fff; transform:translateY(-160%); }
+      .skip-link:focus { transform:translateY(0); }
+      .preview-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:390px; margin:0 auto; padding:10px 16px; color:var(--muted); background:#fff; border-bottom:1px solid var(--line); font-size:12px; }
+      .preview-bar a { font-weight:600; }
+      .screen { display:flex; flex-direction:column; width:min(100%,390px); min-height:844px; margin:0 auto; padding-bottom:12px; background:var(--canvas); }
+      .demo-label { display:flex; align-items:center; justify-content:center; gap:7px; min-height:32px; padding:5px 12px; background:var(--soft); color:var(--ink); text-align:center; font-size:12px; font-weight:600; }
+      .demo-label svg { flex:none; }
+      .app-header { display:flex; align-items:center; justify-content:space-between; min-height:60px; padding:0 20px; background:var(--surface); border-bottom:1px solid var(--line); }
+      .wordmark { margin:0; font-size:13px; font-weight:750; letter-spacing:.12em; }
+      .avatar { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; background:#F3E5DA; color:var(--ink); font-size:14px; font-weight:650; text-decoration:none; }
+      main { display:grid; gap:19px; padding:22px 20px 20px; }
+      .greeting { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+      .greeting-date { margin:0 0 7px; color:var(--muted); font-size:13px; font-weight:600; }
+      h1 { margin:0; font-size:27px; line-height:1.2; letter-spacing:-.025em; font-weight:650; }
+      .greeting-copy { margin:6px 0 0; color:var(--muted); }
+      .leaf { flex:none; width:43px; height:43px; margin-top:8px; color:var(--sage); }
+      .section-label { margin:0; color:var(--muted); font-size:13px; font-weight:650; }
+      .appointment { padding:16px; border-radius:18px; background:var(--soft); }
+      .appointment-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+      .demo-pill { display:inline-flex; align-items:center; min-height:24px; padding:2px 9px; border:1px solid #BDCDC1; border-radius:999px; background:var(--surface); color:var(--ink); font-size:11px; font-weight:700; letter-spacing:.05em; }
+      h2 { margin:12px 0 3px; font-size:19px; line-height:1.3; font-weight:650; }
+      .provider { margin:0; color:var(--muted); font-size:14px; }
+      .time-row { display:flex; align-items:center; gap:9px; margin-top:15px; padding-top:13px; border-top:1px solid #C9D7CD; font-size:14px; font-weight:600; }
+      .time-row svg { flex:none; color:var(--sage); }
+      .detail-link { display:inline-flex; align-items:center; gap:7px; margin-top:13px; color:#315E59; font-size:14px; font-weight:650; }
+      .primary-action { width:100%; min-height:52px; padding:13px 16px; border:0; border-radius:12px; background:var(--sage); color:#fff; font:inherit; font-weight:650; }
+      .action-note { margin:-13px 0 0; color:var(--muted); text-align:center; font-size:12px; }
+      .next-step { display:grid; gap:10px; }
+      .section-heading { display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+      .section-heading h2 { margin:0; font-size:17px; }
+      .section-heading span { color:var(--muted); font-size:13px; }
+      .shortcut-list { display:grid; grid-template-columns:1fr 1fr; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+      .shortcut { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:54px; padding:9px 10px 9px 0; color:var(--ink); font-size:14px; font-weight:600; text-decoration:none; }
+      .shortcut + .shortcut { padding-left:12px; border-left:1px solid var(--line); }
+      .shortcut svg { flex:none; color:var(--sage); }
+      .report { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding-top:13px; border-top:1px solid var(--line); }
+      .report h2 { margin:0 0 3px; font-size:16px; }
+      .report p { margin:0; color:var(--muted); font-size:14px; }
+      .report svg { flex:none; margin-top:3px; color:var(--muted); }
+      .bottom-nav { display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin-top:auto; padding:11px 8px max(8px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:var(--surface); }
+      .nav-item { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:48px; border-radius:10px; color:var(--muted); font-size:12px; text-decoration:none; }
+      .nav-item[aria-current="page"] { background:var(--soft); color:var(--ink); font-weight:650; }
+      .nav-item svg { width:19px; height:19px; }
+      @media (max-width:360px) { main { gap:16px; padding-inline:16px; } .appointment { padding:14px; } .shortcut { font-size:13px; } }
+      @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Lewati ke konten</a>
+    <nav class="preview-bar" aria-label="Navigasi pratinjau"><span>Pratinjau statis · Arah A</span><a href="index.html">Semua layar</a></nav>
+    <div class="screen">
+      <aside class="demo-label"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Contoh fiktif · bukan jadwal tersedia</aside>
+      <header class="app-header"><p class="wordmark">DAMPINGI</p><a class="avatar" href="index.html" aria-label="Profil contoh Alya">A</a></header>
+      <main id="main">
+        <section class="greeting" aria-labelledby="greeting-title">
+          <div><p class="greeting-date"><time datetime="2026-12-30">RABU, 30 DESEMBER 2026</time></p><h1 id="greeting-title">Halo, Alya</h1><p class="greeting-copy">Senang bertemu lagi.</p></div>
+          <svg class="leaf" aria-hidden="true" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M39 8C24 8 12 14 12 27a11 11 0 0 0 11 11C36 38 39 23 39 8Z"/><path d="M8 41c4-9 11-16 22-23"/></svg>
+        </section>
+        <section class="appointment" aria-labelledby="appointment-title">
+          <div class="appointment-top"><p class="section-label">Sesi berikutnya</p><span class="demo-pill">DEMO</span></div>
+          <h2 id="appointment-title">Konsultasi orang tua</h2>
+          <p class="provider">Bersama [nama psikolog]</p>
+          <div class="time-row"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Rabu, 6 Januari 2027 · 15.30 WIB</span></div>
+          <span class="detail-link">Lihat detail sesi <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+        </section>
+        <button class="primary-action" type="button" disabled aria-describedby="action-note">Jadwalkan konsultasi</button>
+        <p class="action-note" id="action-note">Aksi belum aktif dalam maket ini.</p>
+        <section class="next-step" aria-labelledby="next-title">
+          <div class="section-heading"><h2 id="next-title">Langkah berikutnya</h2><span>Untuk Anda</span></div>
+          <div class="shortcut-list">
+            <a class="shortcut" href="SRV-02.html">Lihat layanan <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="shortcut" href="BKG-01.html">Lihat jadwal <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+          </div>
+        </section>
+        <section class="report" aria-labelledby="report-title"><div><h2 id="report-title">Laporan</h2><p>Laporan yang tersedia akan muncul di sini.</p></div><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></section>
+      </main>
+      <nav class="bottom-nav" aria-label="Navigasi utama pratinjau">
+        <a class="nav-item" href="HOME-02.html" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7M5 9v12h14V9m-9 12v-7h4v7"/></svg><span>Beranda</span></a>
+        <a class="nav-item" href="SRV-02.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Layanan</span></a>
+        <a class="nav-item" href="BKG-01.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Jadwal</span></a>
+        <a class="nav-item" href="index.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profil</span></a>
+      </nav>
+    </div>
+  </body>
+</html>

@@ -3,6 +3,7 @@
 **Phase:** 5 pilot specification
 **Status:** Proposal for user review
 **Visual direction:** A — Warm and nurturing
+**Static visual:** [`SRV-02.html`](../../05-ui/wireframes/phase5-pilot/SRV-02.html)
 **Reference:** 390 × 844 CSS px; minimum test width 320 px
 **Requirements:** REQ-01, REQ-02, REQ-12 in [`traceability.md`](../../01-discovery/traceability.md)
 

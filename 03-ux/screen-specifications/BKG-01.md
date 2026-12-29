@@ -3,6 +3,7 @@
 **Phase:** 5 pilot specification
 **Status:** Proposal for user review
 **Visual direction:** A — Warm and nurturing
+**Static visual:** [`BKG-01.html`](../../05-ui/wireframes/phase5-pilot/BKG-01.html)
 **Reference:** 390 × 844 CSS px; minimum test width 320 px
 **Requirements:** REQ-03, REQ-11, REQ-12 in [`traceability.md`](../../01-discovery/traceability.md)
 
