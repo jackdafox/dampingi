@@ -11,5 +11,6 @@
 | D-005 | Client-confirmed | Shared service flow: view psychologist → see that psychologist’s available slots → book → pay → enter child details → receive link → receive report. | Apply same sequence across services; remote eligibility by service/age and slot synchronization remain open. |
 | D-006 | Resolved | The next design deliverable is one payment-only screen; the full booking journey remains the product direction. | User clarified the payment focus is not a reduction of the end-to-end product scope. |
 | D-007 | Pending | Confirm which exact “Tumbuh Kembang” product the brief references. | The name is ambiguous in public results; do not treat similarly named apps/clinics as the same competitor. |
+| D-008 | User-authorized exception | Build one static React/Tailwind payment-screen preview before Phases 4–5 review; no real payment or broader screen scope. | User explicitly approved this single-screen frontend exception to visualize the payment wireframe. Remaining phase gates still apply. |
 
 No service availability, clinical policy, fee, credential, or consent decision is approved by this log. Add rationale and date when a product decision is confirmed.

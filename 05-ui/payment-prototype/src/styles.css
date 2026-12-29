@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --canvas: #f5f6f4;
+  --surface: #ffffff;
+  --foreground: #202522;
+  --secondary: #59625d;
+  --border: #dce1dd;
+  --muted-surface: #eef1ee;
+  --accent: #294b40;
+  --accent-foreground: #ffffff;
+  --focus: #436c5e;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #171b19;
+  --surface: #202623;
+  --foreground: #f1f4f2;
+  --secondary: #bac3be;
+  --border: #39433e;
+  --muted-surface: #29312c;
+  --accent: #c6ddd1;
+  --accent-foreground: #18211c;
+  --focus: #b9d8c8;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-secondary: var(--secondary);
+  --color-border: var(--border);
+  --color-muted-surface: var(--muted-surface);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-focus: var(--focus);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    min-width: 320px;
+    background: var(--canvas);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100vh;
+    margin: 0;
+    background: var(--canvas);
+    color: var(--foreground);
+  }
+
+  button,
+  summary,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

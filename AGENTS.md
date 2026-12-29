@@ -23,7 +23,7 @@ Follow the complete DAMPINGI playbook supplied at `C:\Users\serve\Downloads\DAMP
 ## Future UI implementation preferences
 
 - For future interactive UI, use React with Tailwind CSS. Centralize design tokens in CSS variables and define light and dark theme values.
-- Use Radix UI for accessible interactive primitives, Framer Motion for purposeful transitions, and a consistent SVG icon set.
+- Use Radix UI for accessible interactive primitives, the current Framer Motion/Motion for React package for purposeful transitions, and a consistent SVG icon set. Verify the current package name and import path with official docs before each implementation.
 - Default visual treatment: neutral palette, minimal borders and shadows, consistent spacing and typography, generous whitespace, subtle hover/transitions, and progressive disclosure for secondary actions.
 - Treat these as standing implementation preferences, not permission to skip phase gates or add dependencies before the frontend phase. Check current versions and official documentation before implementation. Follow the visual direction approved in Phase 4; these principles constrain execution but do not replace direction selection.
 - Keep the current static HTML/CSS wireframe dependency-free; do not retrofit React or the future component stack into it.

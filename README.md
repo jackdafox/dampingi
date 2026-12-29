@@ -8,6 +8,7 @@ Phase 3 — IA and low-fidelity wireframe for one payment screen. Full booking j
 
 - [Information architecture](03-ia-wireframes/information-architecture.md)
 - [Payment screen wireframe](03-ia-wireframes/payment-screen-wireframe.md)
+- [React payment prototype](05-ui/payment-prototype/README.md)
 - [HTML/CSS preview index](05-ui/wireframes/index.html)
 - [Payment screen page](05-ui/wireframes/screens/BKG-01.html)
 - [390 px full-page screenshot](05-ui/wireframes/screenshots/BKG-01.png)
