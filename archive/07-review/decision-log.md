@@ -14,5 +14,10 @@
 | D-008 | User-authorized exception | Build one static React/Tailwind payment-screen preview before Phases 4–5 review; no real payment or broader screen scope. | User explicitly approved this single-screen frontend exception to visualize the payment wireframe. Remaining phase gates still apply. |
 | D-009 | Review approved | User approved the Phase 3 payment-screen prototype on 2026-12-29; proceed with Phase 4 visual directions only. | Approval cleared the Phase 3 review gate for Phase 4. Phase 5 remained gated until a visual direction was selected. |
 | D-010 | Review approved | User selected Phase 4 direction A (Warm and nurturing) on 2026-12-29. | Opens Phase 5 design-system proposals and the HOME-02, SRV-02, BKG-01 pilot specifications only. Review these together before expanding other screens. |
+| D-011 | Superseded | Use Fredoka 600 for headings and Nunito 500–700 for UI text in the Phase 5 pilot. | D-013 replaces the heading font. |
+| D-012 | Review approved | Trim redundant UI copy and use Lucide icon geometry in the Phase 5 static HTML previews. | Keep static previews dependency-free; use inline SVG rather than adding a React runtime, and bundle the upstream icon license. Psychologist name and portrait remain placeholders until approved details/assets are supplied. |
+| D-013 | Review approved | Use Oswald 600 for headings; keep Nunito 500–700 for UI text in the Phase 5 pilot. | Pilot uses locally bundled WOFF2 assets; the user approved the Phase 5 pilot on 2026-12-29. |
+| D-014 | Review approved | Phase 5 approved; proceed directly to a root-level interactive prototype containing HOME-02, SRV-02, and BKG-01 only. | User authorized Phase 6 prototype work on 2026-12-29 and requested no additional screens. |
+| D-015 | User-requested | Move project documents and prior prototype artifacts under `archive/`; keep `AGENTS.md` and `PROJECT_STATUS.md` at repository root. | Preserve prior phase work while making the three-screen prototype the active root project. |
 
 No service availability, clinical policy, fee, credential, or consent decision is approved by this log. Add rationale and date when a product decision is confirmed.

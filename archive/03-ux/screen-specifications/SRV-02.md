@@ -24,11 +24,11 @@ A parent can understand one service’s approved purpose and determine whether o
 | Priority | Content | Component | Rule |
 |---|---|---|---|
 | 1 | Back action and service title | AppHeader | Use an H1 and a descriptive back label. |
-| 2 | Short service explanation | ServiceSummary | Use practice-approved Bahasa Indonesia copy only. |
-| 3 | What the service includes / format | ContentSection | Do not invent session length, deliverables, diagnostic value, or clinical outcome. |
+| 2 | Short service explanation | ServiceSummary | Use approved Bahasa Indonesia copy; omit from the preview until confirmed. |
+| 3 | What the service includes / format | ContentSection | Show approved copy only; omit this content from the preview until confirmed. Never invent session length, deliverables, diagnostic value, or clinical outcome. |
 | 4 | Online eligibility | EligibilityNotice | Show confirmed eligible, confirmed unavailable, or awaiting practice confirmation. Never infer eligibility from the fact an in-person service exists. |
 | 5 | Psychologist information | AppointmentContext or profile preview | Show verified identity/background only. Do not invent credentials, specialization, reviews, or availability. |
-| 6 | Fee and duration | DetailRow | Include only when approved; otherwise omit or use an explicit “Belum dikonfirmasi” note in the review prototype. |
+| 6 | Fee and duration | DetailRow | Include only when approved; otherwise use the concise “Detail menunggu konfirmasi praktik” note in the review prototype. |
 | 7 | Primary action | PrimaryButton | Enable `Lihat psikolog` only after service eligibility and relevant profile are confirmed. |
 
 ## States

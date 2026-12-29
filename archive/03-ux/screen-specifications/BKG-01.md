@@ -27,14 +27,14 @@ A parent selects a date that the chosen psychologist has supplied as available, 
 | 2 | Selected service and psychologist | AppointmentContext | Use verified labels; keep visible while browsing dates. |
 | 3 | Month and year controls | CalendarGrid header | Localize Indonesian month names; previous/next controls have descriptive labels. |
 | 4 | Weekday labels and date cells | CalendarGrid / DateCell | Mark available, unavailable, today, and selected states with text/semantics as well as color. |
-| 5 | Availability explanation | StatusNotice | Explain that only displayed dates come from the selected psychologist’s schedule. No hold guarantee. |
-| 6 | Continue action | PrimaryButton | `Pilih waktu`; disabled until a currently valid date is selected. |
+| 5 | Availability explanation | StatusNotice | This preview labels dates as examples and not bookable; the interactive flow must explain schedule-sourced availability. No hold guarantee. |
+| 6 | Continue action | PrimaryButton | `Pilih waktu`; disabled in this static preview and until a currently valid date is selected in the interactive flow. |
 
 ## States
 
 - **Loading:** announce schedule loading and prevent selecting stale dates.
 - **Dates available:** only source-provided dates are selectable; no default date is preselected.
-- **Selected date:** show the full localized date in a text summary and enable `Pilih waktu`.
+- **Selected date:** the static preview marks a sample date and keeps `Pilih waktu` disabled, so it omits a duplicate summary. The interactive flow must show the full localized date before continuing.
 - **No dates in displayed range:** explain that no dates are available in this range; offer month navigation. Do not imply the psychologist has no future availability.
 - **Unavailable schedule:** state that the schedule cannot be loaded; offer retry and preserve service/provider context.
 - **Date became unavailable:** revalidate before continuing, clear stale selection, explain what changed, and let the parent select another date.

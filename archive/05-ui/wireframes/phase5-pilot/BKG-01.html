@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Maket statis BKG-01 DAMPINGI. Tanggal kalender hanya contoh dan bukan ketersediaan nyata.">
     <title>BKG-01 · Pilih tanggal · DAMPINGI</title>
+    <link rel="stylesheet" href="fonts.css">
     <style>
-      :root { color-scheme:light; font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; --canvas:#F7F6F0; --surface:#FFFDFA; --soft:#E7EFE9; --ink:#27342E; --muted:#56635D; --sage:#587668; --peach:#E9B59A; --line:#DDE5DE; --focus:#315E59; }
+      :root { color-scheme:light; font-family:"Nunito",sans-serif; font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; --canvas:#F7F6F0; --surface:#FFFDFA; --soft:#E7EFE9; --ink:#27342E; --muted:#56635D; --sage:#587668; --peach:#E9B59A; --line:#DDE5DE; --focus:#315E59; }
       * { box-sizing:border-box; }
       html { min-width:320px; background:var(--canvas); }
-      body { min-width:320px; min-height:100vh; margin:0; background:var(--canvas); color:var(--ink); font-size:16px; line-height:1.5; }
+      body { min-width:320px; min-height:100vh; margin:0; background:var(--canvas); color:var(--ink); font-size:16px; font-weight:500; line-height:1.5; }
       a { color:inherit; text-underline-offset:.18em; }
       a:focus-visible,button:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
       .preview-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:390px; margin:0 auto; padding:10px 16px; border-bottom:1px solid var(--line); background:#fff; color:var(--muted); font-size:12px; }
@@ -17,36 +18,29 @@
       .screen { display:flex; flex-direction:column; width:min(100%,390px); min-height:844px; margin:0 auto; background:var(--canvas); }
       .app-header { display:flex; align-items:center; gap:13px; min-height:62px; padding:0 20px; border-bottom:1px solid var(--line); background:var(--surface); }
       .back-link { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; color:var(--ink); }
-      .wordmark { margin:0 0 0 auto; font-size:13px; font-weight:750; letter-spacing:.12em; }
+      .wordmark { margin:0 0 0 auto; font-size:13px; font-weight:700; letter-spacing:.12em; }
       main { display:flex; flex-direction:column; gap:19px; padding:24px 18px 22px; }
-      h1 { margin:0; font-size:26px; line-height:1.25; letter-spacing:-.02em; font-weight:650; }
-      .intro { margin:7px 0 0; color:var(--muted); }
+      h1, h2 { font-family:"Oswald",sans-serif; font-weight:600; text-wrap:balance; }
+      h1 { margin:0; font-size:26px; line-height:1.25; letter-spacing:-.02em; }
       .context { margin:0; padding:12px 14px; border-radius:12px; background:var(--soft); font-size:14px; }
-      .context span { display:block; color:var(--muted); font-size:13px; }
       .calendar { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
       .calendar-head { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:14px 12px; border-bottom:1px solid var(--line); }
-      .calendar-head h2 { margin:0; font-size:17px; font-weight:650; }
+      .calendar-head h2 { margin:0; font-size:17px; }
       .month-control { display:grid; place-items:center; width:36px; height:36px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--muted); }
       .month-control:disabled { opacity:.7; }
       table { width:100%; table-layout:fixed; border-collapse:collapse; }
       th { height:38px; color:var(--muted); font-size:12px; font-weight:600; }
       td { height:48px; padding:2px; text-align:center; }
-      .day { position:relative; display:grid; place-items:center; width:40px; height:40px; margin:auto; border-radius:50%; color:var(--ink); font-size:14px; }
+      .day { position:relative; display:grid; place-items:center; width:40px; height:40px; margin:auto; border-radius:50%; color:var(--ink); font-size:14px; font-variant-numeric:tabular-nums; }
       .day.available::after { position:absolute; bottom:3px; left:50%; width:5px; height:5px; border-radius:50%; background:var(--sage); content:""; transform:translateX(-50%); }
       .day.selected { background:var(--sage); color:#fff; font-weight:700; }
       .day.selected::after { background:#fff; }
       .day.outside { color:#7C8780; }
       .calendar-legend { display:flex; align-items:center; gap:8px; padding:11px 13px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
       .legend-dot { width:8px; height:8px; border-radius:50%; background:var(--sage); }
-      .selected-date { display:flex; align-items:flex-start; gap:11px; padding:14px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-      .selected-date svg { flex:none; margin-top:2px; color:var(--sage); }
-      .selected-date p { margin:0; }
-      .selected-date .label { color:var(--muted); font-size:13px; }
-      .selected-date strong { display:block; margin-top:2px; }
-      .primary-action { width:100%; min-height:52px; padding:13px 16px; border:0; border-radius:12px; background:var(--sage); color:#fff; font:inherit; font-weight:650; }
+      .primary-action { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:52px; padding:13px 16px; border:0; border-radius:12px; background:var(--sage); color:#fff; font:inherit; font-weight:700; }
       .primary-action:disabled { background:#DDE5DE; color:#56635D; cursor:not-allowed; }
       .action-note { margin:-12px 0 0; color:var(--muted); text-align:center; font-size:13px; }
-      .static-note { margin:0; padding-top:10px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
       @media (max-width:360px) { main { gap:16px; padding-inline:14px; } td { height:44px; } .day { width:36px; height:36px; } }
       @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
     </style>
@@ -54,12 +48,12 @@
   <body>
     <nav class="preview-bar" aria-label="Navigasi pratinjau"><span>Pratinjau statis · Arah A</span><a href="index.html">Semua layar</a></nav>
     <div class="screen">
-      <header class="app-header"><a class="back-link" href="index.html" aria-label="Kembali ke semua layar pratinjau"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></a><p class="wordmark">DAMPINGI</p></header>
+      <header class="app-header"><a class="back-link" href="index.html" aria-label="Kembali ke semua layar pratinjau"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a><p class="wordmark">DAMPINGI</p></header>
       <main>
-        <div><h1>Pilih tanggal</h1><p class="intro">Pilih hari untuk melihat jadwal psikolog.</p></div>
-        <p class="context"><strong>[Nama layanan] · [Nama psikolog]</strong><span>Informasi pilihan sebelumnya · contoh fiktif</span></p>
+        <h1>Pilih tanggal</h1>
+        <p class="context"><strong>[Nama layanan] · [Nama psikolog]</strong></p>
         <section class="calendar" aria-labelledby="month-title">
-          <div class="calendar-head"><button class="month-control" type="button" disabled aria-label="Bulan sebelumnya (maket statis)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="month-title">Januari 2027</h2><button class="month-control" type="button" disabled aria-label="Bulan berikutnya (maket statis)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
+          <div class="calendar-head"><button class="month-control" type="button" disabled aria-label="Bulan sebelumnya (maket statis)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="month-title">Januari 2027</h2><button class="month-control" type="button" disabled aria-label="Bulan berikutnya (maket statis)"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button></div>
           <table aria-label="Contoh kalender Januari 2027"><thead><tr><th scope="col">Sen</th><th scope="col">Sel</th><th scope="col">Rab</th><th scope="col">Kam</th><th scope="col">Jum</th><th scope="col">Sab</th><th scope="col">Min</th></tr></thead><tbody>
             <tr><td></td><td></td><td></td><td></td><td><time class="day" datetime="2027-01-01">1</time></td><td><time class="day" datetime="2027-01-02">2</time></td><td><time class="day" datetime="2027-01-03">3</time></td></tr>
             <tr><td><time class="day available" datetime="2027-01-04">4</time></td><td><time class="day" datetime="2027-01-05">5</time></td><td><time class="day available selected" datetime="2027-01-06">6</time></td><td><time class="day available" datetime="2027-01-07">7</time></td><td><time class="day" datetime="2027-01-08">8</time></td><td><time class="day" datetime="2027-01-09">9</time></td><td><time class="day" datetime="2027-01-10">10</time></td></tr>
@@ -67,12 +61,10 @@
             <tr><td><time class="day" datetime="2027-01-18">18</time></td><td><time class="day" datetime="2027-01-19">19</time></td><td><time class="day" datetime="2027-01-20">20</time></td><td><time class="day" datetime="2027-01-21">21</time></td><td><time class="day" datetime="2027-01-22">22</time></td><td><time class="day" datetime="2027-01-23">23</time></td><td><time class="day" datetime="2027-01-24">24</time></td></tr>
             <tr><td><time class="day" datetime="2027-01-25">25</time></td><td><time class="day" datetime="2027-01-26">26</time></td><td><time class="day" datetime="2027-01-27">27</time></td><td><time class="day" datetime="2027-01-28">28</time></td><td><time class="day" datetime="2027-01-29">29</time></td><td><time class="day" datetime="2027-01-30">30</time></td><td><time class="day" datetime="2027-01-31">31</time></td></tr>
           </tbody></table>
-          <div class="calendar-legend"><span class="legend-dot" aria-hidden="true"></span><span>Contoh tanggal tersedia (data demo)</span></div>
+          <div class="calendar-legend"><span class="legend-dot" aria-hidden="true"></span><span>Contoh tanggal</span></div>
         </section>
-        <div class="selected-date"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><p><span class="label">Tanggal terpilih · contoh demo</span><strong>Rabu, 6 Januari 2027</strong></p></div>
-        <button class="primary-action" type="button" disabled aria-describedby="action-note">Pilih waktu</button>
-        <p class="action-note" id="action-note">Jadwal pada layar ini fiktif. Aksi tidak aktif.</p>
-        <p class="static-note">Tanggal contoh ini bukan ketersediaan psikolog yang sebenarnya dan tidak membuat reservasi.</p>
+        <button class="primary-action" type="button" disabled aria-describedby="action-note"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6h4"/></svg>Pilih waktu</button>
+        <p class="action-note" id="action-note">Contoh saja · tidak bisa dipesan</p>
       </main>
     </div>
   </body>

@@ -8,7 +8,7 @@
 - **Name:** Warm and nurturing; adult-facing, never childlike.
 - **Purpose:** Help a parent feel accompanied while making the next appointment action easy to scan.
 - **Palette:** ivory `#F7F6F0`, surface `#FFFDFA`, sage `#587668`, peach `#E9B59A`, charcoal `#27342E`.
-- **Typography:** Plus Jakarta Sans candidate with a system sans fallback; tabular numerals for dates, times, and amounts.
+- **Typography:** User-requested Oswald 600 headings and Nunito 500–700 UI text; self-hosted WOFF2 with a system sans fallback; tabular numerals for dates, times, and amounts.
 - **Icons:** Lucide line icons, consistent stroke and size; pair with labels where meaning is not obvious.
 - **Illustration:** Small, sparse botanical line detail only where it does not compete with booking information. No child mascot or clinical imagery.
 - **Signature move:** A quiet botanical gesture may connect a greeting to the next action; never use it to signal status or replace a control.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Maket statis SRV-02 DAMPINGI, arah visual A. Layanan dan kelayakan online belum dikonfirmasi.">
+    <title>SRV-02 · Detail layanan · DAMPINGI</title>
+    <link rel="stylesheet" href="fonts.css">
+    <style>
+      :root { color-scheme:light; font-family:"Nunito",sans-serif; font-synthesis:none; text-rendering:optimizeLegibility; -webkit-font-smoothing:antialiased; --canvas:#F7F6F0; --surface:#FFFDFA; --soft:#E7EFE9; --ink:#27342E; --muted:#56635D; --sage:#587668; --peach:#E9B59A; --line:#DDE5DE; --focus:#315E59; }
+      * { box-sizing:border-box; }
+      html { min-width:320px; background:var(--canvas); }
+      body { min-width:320px; min-height:100vh; margin:0; background:var(--canvas); color:var(--ink); font-size:16px; font-weight:500; line-height:1.5; }
+      a { color:inherit; text-underline-offset:.18em; }
+      a:focus-visible,button:focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+      .preview-bar { display:flex; align-items:center; justify-content:space-between; gap:12px; max-width:390px; margin:0 auto; padding:10px 16px; border-bottom:1px solid var(--line); background:#fff; color:var(--muted); font-size:12px; }
+      .preview-bar a { font-weight:600; }
+      .screen { display:flex; flex-direction:column; width:min(100%,390px); min-height:844px; margin:0 auto; background:var(--canvas); }
+      .app-header { display:flex; align-items:center; gap:13px; min-height:62px; padding:0 20px; border-bottom:1px solid var(--line); background:var(--surface); }
+      .back-link { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; color:var(--ink); }
+      .wordmark { margin:0 0 0 auto; font-size:13px; font-weight:700; letter-spacing:.12em; }
+      main { display:flex; flex-direction:column; gap:20px; padding:24px 20px 22px; }
+      h1, h2 { font-family:"Oswald",sans-serif; font-weight:600; text-wrap:balance; }
+      h1 { margin:0; font-size:27px; line-height:1.22; letter-spacing:-.025em; }
+      .eligibility { display:flex; align-items:flex-start; gap:11px; padding:14px; border-radius:14px; background:var(--soft); }
+      .eligibility svg { flex:none; margin-top:2px; color:var(--sage); }
+      .eligibility strong { display:block; font-size:14px; }
+      .section { padding-bottom:17px; border-bottom:1px solid var(--line); }
+      h2 { margin:0 0 8px; font-size:17px; line-height:1.35; }
+      .details-note { margin:0; color:var(--muted); }
+      .psychologist { display:flex; align-items:flex-start; gap:13px; }
+      .avatar { display:grid; flex:none; place-items:center; width:42px; height:42px; border-radius:50%; background:#F3E5DA; color:var(--ink); }
+      .primary-action { display:flex; align-items:center; justify-content:center; gap:9px; width:100%; min-height:52px; padding:13px 16px; border:0; border-radius:12px; background:var(--sage); color:#fff; font:inherit; font-weight:700; }
+      .primary-action:disabled { background:#DDE5DE; color:#56635D; cursor:not-allowed; }
+      @media (max-width:360px) { main { gap:17px; padding-inline:16px; } }
+      @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <nav class="preview-bar" aria-label="Navigasi pratinjau"><span>Pratinjau statis · Arah A</span><a href="index.html">Semua layar</a></nav>
+    <div class="screen">
+      <header class="app-header"><a class="back-link" href="index.html" aria-label="Kembali ke semua layar pratinjau"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></a><p class="wordmark">DAMPINGI</p></header>
+      <main>
+        <h1>Nama layanan</h1>
+        <aside class="eligibility" role="note"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><strong>Booking online belum dikonfirmasi</strong></aside>
+        <section class="section" aria-labelledby="details-title"><h2 id="details-title">Informasi layanan</h2><p class="details-note">Detail menunggu konfirmasi praktik.</p></section>
+        <section aria-labelledby="psychologist-title"><h2 id="psychologist-title">Psikolog</h2><div class="psychologist"><span class="avatar" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></span><strong>[Nama psikolog]</strong></div></section>
+        <button class="primary-action" type="button" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>Lihat psikolog</button>
+      </main>
+    </div>
+  </body>
+</html>

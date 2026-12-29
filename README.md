@@ -1,28 +1,31 @@
-# DAMPINGI
+# DAMPINGI interactive prototype
 
-Project brief, discovery, research, and phased design artifacts for the DAMPINGI online-service booking prototype.
+Mobile-first React prototype for the approved Phase 5 pilot: HOME-02, SRV-02, and BKG-01.
 
-## Current review
+## Run locally
 
-Phase 5 pilot pack — direction A is selected. Review proposed tokens and the first three screen specifications together: HOME-02, SRV-02, and BKG-01. No other screen specs or Phase 6 implementation before approval.
+```bash
+npm install
+npm run dev
+```
 
-- [Approved visual direction](04-design-system/visual-direction.md)
-- [Design tokens](04-design-system/tokens.json)
-- [Design principles](04-design-system/design-principles.md)
-- [Typography](04-design-system/typography.md)
-- [Component contracts](04-design-system/components.md)
-- [HOME-02 — returning parent](03-ux/screen-specifications/HOME-02.md)
-- [SRV-02 — service details](03-ux/screen-specifications/SRV-02.md)
-- [BKG-01 — choose a date](03-ux/screen-specifications/BKG-01.md)
-- [Open the Phase 5 HTML visual previews](05-ui/wireframes/phase5-pilot/index.html)
-- [HOME-02 direction comparison and decision](05-ui/concepts/HOME-02-directions.md)
-- [Run the React previews](05-ui/payment-prototype/README.md)
-- [Project status and review gate](PROJECT_STATUS.md)
-- [Payment screen HTML/CSS wireframe](05-ui/wireframes/index.html)
+Open the local URL printed by Vite. The app starts at HOME-02. Its primary action opens SRV-02 directly because SRV-01 is outside this pilot. Use the bottom navigation to inspect Layanan and the BKG-01 calendar demo.
 
+## Checks
 
-## Earlier phases
+```bash
+npm test
+npm run build
+```
 
-- [Discovery](01-discovery/)
-- [Competitor research](02-research/)
-- [Project rules](AGENTS.md)
+## Prototype limits
+
+- All family, appointment, and calendar values are fictional examples.
+- Calendar dates are not psychologist availability. Selecting a sample date does not reserve an appointment.
+- Service eligibility and psychologist details remain unconfirmed; the profile action stays disabled.
+- No production backend, patient records, clinical scoring, real payment, or live meeting access.
+- Only HOME-02, SRV-02, and BKG-01 are included. Other screens and booking steps remain out of scope.
+
+## Stack
+
+React, Vite, Tailwind CSS v4, Motion for React, CSS-variable design tokens, locally bundled Oswald/Nunito fonts, and inline SVG icons.

@@ -27,8 +27,8 @@ A returning parent can understand the next appointment state immediately and fin
 | 2 | Greeting | Greeting | Warm, short Bahasa Indonesia copy; no age, clinical, or family assumptions. |
 | 3 | Next appointment | UpcomingAppointment | Show only known service, psychologist, date/time, and state. Mark synthetic demo content visibly. |
 | 4 | Main next action | PrimaryButton | `Jadwalkan konsultasi`, or `Lengkapi detail anak` when a paid demo booking has incomplete intake. |
-| 5 | Service/schedule shortcuts | TextLink / ServiceShortcut | Layanan → SRV-01; Jadwal → APT-02. Avoid duplicate actions that compete with the main CTA. |
-| 6 | Report state | ReportPreview / StatusNotice | Show a released report only with approved access; otherwise show neutral empty copy, not an invented promise. |
+| 5 | Service and schedule navigation | BottomNavigation | Keep Layanan and Jadwal in the labeled navigation; omit duplicate shortcut rows from this compact preview. |
+| 6 | Report state | ReportPreview / StatusNotice | Show a released report only with approved access; omit an empty panel from the static preview rather than imply availability. |
 | Persistent | Main navigation | BottomNavigation | Keep labels visible; do not rely on icons alone. |
 
 ## States
