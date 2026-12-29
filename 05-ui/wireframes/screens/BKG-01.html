@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Static low-fidelity wireframe for the DAMPINGI payment step.">
+    <title>BKG-01 · Pembayaran · DAMPINGI</title>
+    <link rel="stylesheet" href="../styles.css">
+  </head>
+  <body class="body-wireframe">
+    <main class="payment-page">
+      <header class="wireframe-topbar">
+        <p class="wordmark">DAMPINGI</p>
+        <span class="artifact-tag">Wireframe statis</span>
+      </header>
+
+      <div class="payment-content">
+        <p class="back-label">Kembali ke ringkasan booking</p>
+
+        <ol class="progress-list" aria-label="Tahapan booking">
+          <li class="progress-step" aria-current="step">
+            <span class="step-number" aria-hidden="true">1</span>
+            <span>Pembayaran</span>
+          </li>
+          <li class="progress-step">
+            <span class="step-number" aria-hidden="true">2</span>
+            <span>Detail anak</span>
+          </li>
+        </ol>
+
+        <section class="payment-heading" aria-labelledby="payment-title">
+          <h1 id="payment-title">Pembayaran</h1>
+          <p>Periksa jadwal dan total sebelum melanjutkan.</p>
+        </section>
+
+        <section class="summary-block" aria-labelledby="summary-title">
+          <h2 id="summary-title">Ringkasan sesi</h2>
+          <p class="summary-primary">[Nama psikolog]</p>
+          <p class="summary-service">[Layanan — jika telah dikonfirmasi]</p>
+          <p class="summary-time">[Tanggal] · [Waktu] [Zona waktu]</p>
+          <p class="summary-duration">[Durasi — jika telah dikonfirmasi]</p>
+        </section>
+
+        <section class="total-block" aria-label="Total pembayaran">
+          <p class="total-label">Total pembayaran</p>
+          <p class="total-value">[Mata uang] [nominal]</p>
+        </section>
+
+        <section class="method-block" aria-labelledby="method-title">
+          <h2 id="method-title">Metode pembayaran</h2>
+          <p class="method-label">Placeholder — metode belum ditentukan</p>
+          <label class="method-placeholder">
+            <input type="radio" name="payment-method" disabled aria-describedby="method-note">
+            <span>
+              <strong>[Metode yang disetujui praktik]</strong>
+              <small id="method-note">Pilihan ditampilkan setelah praktik mengonfirmasinya.</small>
+            </span>
+          </label>
+        </section>
+
+        <button class="payment-action" type="button" disabled>
+          Simulasikan pembayaran · [total]
+        </button>
+        <p class="demo-note">Ini simulasi. Tidak ada pembayaran sungguhan yang diproses.</p>
+
+        <p class="next-step-note">Setelah simulasi berhasil, Anda melanjutkan dengan mengisi detail anak.</p>
+        <p class="policy-placeholder">[Informasi bantuan dan kebijakan — tampilkan setelah disetujui praktik]</p>
+      </div>
+    </main>
+  </body>
+</html>
