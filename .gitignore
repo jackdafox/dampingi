@@ -1,0 +1,32 @@
+# Local, secret, and generated files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies and build output
+node_modules/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+
+# Local editor and operating-system state
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Private research captures and raw client material
+02-research/references/
+05-ui/screenshots/
+private/
+raw-client-correspondence/
+
+# Serena local overrides and logs
+.serena/project.local.yml
+.serena/logs/
