@@ -4,7 +4,7 @@ No answers are assumed. Resolve policy questions with the practice before finali
 
 ## Blocking service and eligibility decisions
 
-1. Which listed services can be delivered online, for whom, and at what ages? Which are in-person only or require an initial in-person visit?
+1. Which listed services are remotely eligible, for whom, and at what ages? The user confirmed all services share the same booking pattern, but did not specify which services are offered remotely or any age restrictions.
 2. Which services may be booked by parents/guardians, teens, or adults independently? How should adult self-booking work?
 3. What minimal eligibility check is needed before payment for restricted services? Who defines and reviews it? **Proposal:** add a minimal check before payment while retaining payment-before-intake; pending approval.
 4. Is online IQ testing offered, and if so, for which ages, conditions, format, and follow-up? The brief mentions age 12 through adulthood but does not establish availability or process.
@@ -14,9 +14,9 @@ No answers are assumed. Resolve policy questions with the practice before finali
 5. What durations and fees apply to each service? Which values may be shown as placeholders in the prototype?
 6. Which time zone should schedules display? What cancellation, rescheduling, refund, and no-show rules apply?
 7. Which payment methods should the demo represent? What are the intended real-world payment and confirmation states?
-8. How is online availability coordinated with the psychologist’s in-person schedule to prevent overlap?
+8. How are each psychologist’s displayed available slots kept in sync with in-person appointments so bookings do not overlap? The user confirmed the app should show slots according to each psychologist’s availability; the source and update process remain open.
 9. What happens operationally when payment succeeds but intake is interrupted or abandoned? When is appointment confirmation issued?
-10. What information, if any, should be visible before payment? Client requested payment before child details and goals; confirm whether a minimal eligibility check or consent notice changes that order.
+10. What information, if any, must appear before payment? The user confirmed payment precedes child details; a minimal eligibility or consent notice before payment remains open.
 
 ## Consent, privacy, and access
 
@@ -39,3 +39,4 @@ No answers are assumed. Resolve policy questions with the practice before finali
 21. What accessibility needs should be prioritized with target parents and clients?
 22. Which users can safely and appropriately participate in discovery/usability research, and what safeguards or approvals are required?
 23. What measurable outcomes and success thresholds should be used? None are supplied in the brief.
+24. Does “payment-only UI for now” mean the next design artifact is one payment screen while the end-to-end booking journey remains the product direction, or does it narrow the MVP itself to payment only?

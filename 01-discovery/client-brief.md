@@ -12,6 +12,10 @@ Parents are the primary audience, especially late millennial and Gen Z parents w
 
 Register, learn how the app works, explore services and the psychologist’s background, select a consultation date and time, pay, provide child details and consultation goals, receive meeting access, attend the session, receive any applicable summary, screening result, or report, then access follow-up therapy or referrals.
 
+## Client clarification — 2026-12-29
+
+The user confirmed a shared booking pattern across services: view a psychologist, see that psychologist’s available time slots, book a slot, pay, enter child details, receive a link, then receive a report. The user also requested that the current UI focus be payment only. This confirms the sequence and near-term UI focus; it does not identify which service categories are remotely eligible or confirm that the full product MVP is limited to one screen.
+
 The brief mentions online IQ tests for people age 12 through adulthood. Do not represent this or any other service as remotely bookable until confirmed. Prototype the booking path only.
 
 ## Later ideas

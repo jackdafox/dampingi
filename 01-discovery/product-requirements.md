@@ -56,7 +56,7 @@ All personas below are provisional assumptions, not research-validated profiles.
 | FR-01 | Explain how the service works and distinguish online services from in-person services. | Required outcome; exact wording and service availability open. |
 | FR-02 | Let a user explore services and review suitability, duration, fee placeholder, deliverables, and limitations. | Required concept; values are placeholders until confirmed. |
 | FR-03 | Present psychologist background using only approved, verified details or labeled placeholders. | Required. |
-| FR-04 | Let a parent select a service, date, and time and review the combined booking before payment. | Client-requested journey. |
+| FR-04 | Let a parent view a psychologist, choose one of that psychologist’s available time slots, and review the booking before payment. | Client-confirmed sequence; service-selection placement remains open. |
 | FR-05 | Simulate payment success, pending, failure, and retry without processing real payment. | Prototype boundary. |
 | FR-06 | After simulated payment, collect fictional child details, consultation goals, and a demo consent step. | Client-requested sequence; fields and consent policy open. |
 | FR-07 | Preserve booking selections during back navigation, payment retry, and interrupted intake. | Proposed product behavior; validate. |
