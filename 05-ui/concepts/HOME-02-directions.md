@@ -1,6 +1,6 @@
 # HOME-02 — Phase 4 visual directions
 
-**Status:** Three concepts ready for user selection; none approved yet.
+**Status:** Direction A selected by user on 2026-12-29. B and C were not selected. Phase 5 pilot specifications are now in review; no screen specification beyond the pilot set is approved.
 **Target:** Returning parent, mobile reference 390 × 844 px.
 **Shared content:** Synthetic returning parent, fictional upcoming appointment, next-step booking action, service and schedule shortcuts, report availability note, and bottom navigation. All three concepts use the same labels and content order; composition and visual treatment differ.
 **Data guardrail:** The sample parent and appointment exist only to visualize hierarchy. They do not represent real services, psychologists, availability, or report promises.
@@ -43,4 +43,4 @@
 
 ## Review gate
 
-Choose A, B, or C, or give a focused combination/revision. Phase 5 (design system and screen specifications) remains paused until the visual direction is approved. No other screen is implemented in this phase.
+Direction A is selected. Review the Phase 5 token proposal and the HOME-02, SRV-02, and BKG-01 specifications together. Do not expand screen specifications beyond these three until that review is approved.
