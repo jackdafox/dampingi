@@ -4,15 +4,13 @@ Project brief, discovery, research, and phased design artifacts for the DAMPINGI
 
 ## Current review
 
-Phase 3 — IA and low-fidelity wireframe for one payment screen. Full booking journey remains product direction. Static HTML/CSS preview and mobile screenshot are available; no interactive or production frontend.
+Phase 4 — three HOME-02 visual directions are ready for review. Phase 3 payment-only prototype was approved; Phase 5 remains gated until you select A, B, or C.
 
-- [Information architecture](03-ia-wireframes/information-architecture.md)
-- [Payment screen wireframe](03-ia-wireframes/payment-screen-wireframe.md)
-- [React payment prototype](05-ui/payment-prototype/README.md)
-- [HTML/CSS preview index](05-ui/wireframes/index.html)
-- [Payment screen page](05-ui/wireframes/screens/BKG-01.html)
-- [390 px full-page screenshot](05-ui/wireframes/screenshots/BKG-01.png)
-- [Project status and open gate](PROJECT_STATUS.md)
+- [Run the React previews and compare HOME-02 concepts](05-ui/payment-prototype/README.md)
+- [Phase 4 direction notes](05-ui/concepts/HOME-02-directions.md)
+- [Payment screen HTML/CSS wireframe](05-ui/wireframes/index.html)
+- [Project status and review gate](PROJECT_STATUS.md)
+
 
 ## Earlier phases
 
