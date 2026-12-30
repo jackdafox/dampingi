@@ -32,3 +32,4 @@ raw-client-correspondence/
 # Serena local overrides and logs
 .serena/project.local.yml
 .serena/logs/
+.vercel
