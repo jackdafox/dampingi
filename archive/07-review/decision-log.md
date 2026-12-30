@@ -19,5 +19,7 @@
 | D-013 | Review approved | Use Oswald 600 for headings; keep Nunito 500–700 for UI text in the Phase 5 pilot. | Pilot uses locally bundled WOFF2 assets; the user approved the Phase 5 pilot on 2026-12-29. |
 | D-014 | Review approved | Phase 5 approved; proceed directly to a root-level interactive prototype containing HOME-02, SRV-02, and BKG-01 only. | User authorized Phase 6 prototype work on 2026-12-29 and requested no additional screens. |
 | D-015 | User-requested | Move project documents and prior prototype artifacts under `archive/`; keep `AGENTS.md` and `PROJECT_STATUS.md` at repository root. | Preserve prior phase work while making the three-screen prototype the active root project. |
+| D-016 | Phase 7 review fix | Keep BKG-01’s `Pilih waktu` action disabled for fictional sample dates. | No real schedule is connected and BKG-02 is outside the pilot; enabling the action implied a time-selection step that does not exist. Keep the selected sample date visibly labeled. |
+| D-017 | User-approved | Phase 7 visual/interaction review is accepted; prepare handoff for the three-screen pilot only. | User authorized moving to the next step on 2026-12-29. No Phase 8 or additional screen scope is defined by the project plan. |
 
 No service availability, clinical policy, fee, credential, or consent decision is approved by this log. Add rationale and date when a product decision is confirmed.

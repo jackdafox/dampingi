@@ -2,14 +2,27 @@
 
 Mobile-first React prototype for the approved Phase 5 pilot: HOME-02, SRV-02, and BKG-01.
 
-## Run locally
+Requires Node.js 20.19 or newer and npm.
+
+## Install and run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. The app starts at HOME-02. Its primary action opens SRV-02 directly because SRV-01 is outside this pilot. Use the bottom navigation to inspect Layanan and the BKG-01 calendar demo.
+Open the local URL printed by Vite. On Windows, double-click `run.bat` after installing dependencies; keep its console window open while using the app.
+
+## Phone walkthrough
+
+1. Open the app at about 390 CSS px wide. HOME-02 shows the fictional upcoming appointment.
+2. Tap `Jadwalkan konsultasi` to open SRV-02. Online eligibility and psychologist details are unconfirmed, so `Lihat psikolog` stays disabled.
+3. Tap `Jadwal` to inspect BKG-01. January 2027 has three fictional sample dates. Select one to see its full date; `Pilih waktu` stays disabled because no real schedule or time-selection screen exists.
+4. Move to February to see the empty sample month. Use the back button to return to SRV-02 or `Beranda` to return home.
+
+## Reset the demo
+
+Refresh the browser page to return to HOME-02 and clear the selected sample date. Prototype state exists only in React memory; the app does not persist it between page loads.
 
 ## Checks
 

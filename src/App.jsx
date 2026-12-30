@@ -110,7 +110,7 @@ function ServiceScreen({ onBack }) {
   )
 }
 
-function CalendarScreen({ onBack, notice, setNotice }) {
+function CalendarScreen({ onBack }) {
   const [monthPosition, setMonthPosition] = useState(1)
   const [selectedDate, setSelectedDate] = useState('')
   const { year, monthIndex } = months[monthPosition]
@@ -120,7 +120,6 @@ function CalendarScreen({ onBack, notice, setNotice }) {
   function changeMonth(direction) {
     setMonthPosition((position) => Math.min(months.length - 1, Math.max(0, position + direction)))
     setSelectedDate('')
-    setNotice('')
   }
 
   return (
@@ -166,7 +165,7 @@ function CalendarScreen({ onBack, notice, setNotice }) {
                   className={`calendar-day${sampleAvailable ? ' has-sample' : ''}${selected ? ' is-selected' : ''}`}
                   disabled={!sampleAvailable}
                   key={day.isoDate}
-                  onClick={() => { setSelectedDate(day.isoDate); setNotice('') }}
+                  onClick={() => setSelectedDate(day.isoDate)}
                   type="button"
                 >
                   {day.day}
@@ -178,17 +177,11 @@ function CalendarScreen({ onBack, notice, setNotice }) {
           {sampleDates.length === 0 && <p className="empty-month">Tidak ada tanggal contoh pada bulan ini.</p>}
         </section>
 
-        {selectedDate && <p aria-live="polite" className="selected-date">Contoh tanggal dipilih: {getFullDateLabel(selectedDate)}.</p>}
+        {selectedDate && <p aria-live="polite" className="selected-date">Contoh tanggal dipilih: {getFullDateLabel(selectedDate)}. Pilihan waktu belum tersedia.</p>}
         <div>
-          <button
-            className="primary-action"
-            disabled={!selectedDate}
-            onClick={() => setNotice('Tanggal contoh dipilih. Tidak ada pemesanan atau penahanan jadwal.')}
-            type="button"
-          >
+          <button className="primary-action" disabled type="button">
             Pilih waktu
           </button>
-          {notice && <p aria-live="polite" className="action-note" role="status">{notice}</p>}
         </div>
       </main>
     </>
@@ -225,12 +218,10 @@ function BottomNavigation({ screen, onNavigate }) {
 
 export default function App() {
   const [screen, setScreen] = useState('home')
-  const [notice, setNotice] = useState('')
 
   function navigate(nextScreen) {
     if (nextScreen === 'profile') return
     setScreen(nextScreen)
-    setNotice('')
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
@@ -249,7 +240,7 @@ export default function App() {
         >
           {screen === 'home' && <HomeScreen onOpenServices={() => navigate('service')} />}
           {screen === 'service' && <ServiceScreen onBack={() => navigate('home')} />}
-          {screen === 'booking' && <CalendarScreen onBack={() => navigate('service')} notice={notice} setNotice={setNotice} />}
+          {screen === 'booking' && <CalendarScreen onBack={() => navigate('service')} />}
         </motion.div>
         <BottomNavigation onNavigate={navigate} screen={screen} />
       </div>
