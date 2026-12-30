@@ -24,6 +24,21 @@ Open the local URL printed by Vite. On Windows, double-click `run.bat` after ins
 
 Refresh the browser page to return to HOME-02 and clear the selected sample date. Prototype state exists only in React memory; the app does not persist it between page loads.
 
+## Database foundation
+
+Drizzle schema and migration tooling are ready for Supabase Postgres. The browser prototype does not connect to the database. Profile and date examples live in `src/demo-data.ts`; all dates are fictional examples, not actual availability.
+
+To prepare a database connection, copy `.env.example` to `.env` and set `DATABASE_URL` to the Supabase **Transaction pooler** URI from the project's Connect panel. Keep `.env` private. The server-only client disables prepared statements for transaction-pooler compatibility.
+
+Generate and check a migration without connecting to Supabase:
+
+```bash
+npm run db:generate
+npm run db:check
+```
+
+No migration was applied and no database was seeded. Do not use fictional profile/date values as real client records or availability.
+
 ## Checks
 
 ```bash

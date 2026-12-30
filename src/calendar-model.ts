@@ -1,14 +1,12 @@
+import { demoBookingDates } from './demo-data'
+
 export type CalendarDay = {
   day: number
   inMonth: boolean
   isoDate: string
 }
 
-const sampleDates = new Set([
-  '2027-01-04',
-  '2027-01-06',
-  '2027-01-07',
-])
+const sampleDates = new Set<string>(demoBookingDates.map(({ date }) => date))
 
 export function getMonthGrid(year: number, monthIndex: number): CalendarDay[] {
   const firstDay = new Date(Date.UTC(year, monthIndex, 1))

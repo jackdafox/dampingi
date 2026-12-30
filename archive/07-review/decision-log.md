@@ -22,5 +22,6 @@
 | D-016 | Phase 7 review fix | Keep BKG-01’s `Pilih waktu` action disabled for fictional sample dates. | No real schedule is connected and BKG-02 is outside the pilot; enabling the action implied a time-selection step that does not exist. Keep the selected sample date visibly labeled. |
 | D-017 | User-approved | Phase 7 visual/interaction review is accepted; prepare handoff for the three-screen pilot only. | User authorized moving to the next step on 2026-12-29. No Phase 8 or additional screen scope is defined by the project plan. |
 | D-018 | User-requested | Replace active phase-based workflow with a user-directed feature queue. | Follow only the user's explicit next task. Keep old phase documents as historical reference; do not infer future work from them. |
+| D-019 | User-requested | Add Drizzle ORM/Postgres schema groundwork and fictional local parent, psychologist, and booking-date data. | Keep credentials private and the browser app disconnected from the database. Sample dates are not real availability; do not apply migrations or write seed data to Supabase without an explicit later request. |
 
 No service availability, clinical policy, fee, credential, or consent decision is approved by this log. Add rationale and date when a product decision is confirmed.
