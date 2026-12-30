@@ -502,70 +502,64 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 42px); line-height: 1.12; letter-spa
 @media (max-width: 767px) {
   .viewport-toggle { display: none; }
   .app-shell:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"]) {
-    --calendar-nav-clearance: calc(78px + max(14px, env(safe-area-inset-bottom)) + 28px);
+    --bottom-nav-clearance: calc(78px + max(14px, env(safe-area-inset-bottom)) + 28px);
+    position: relative;
     height: 100vh;
     height: 100dvh;
     overflow: hidden;
   }
   .app-shell:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"])::after {
-    position: fixed;
+    position: absolute;
     z-index: 4;
     bottom: 0;
-    left: 50%;
-    width: min(100%, 390px);
-    height: var(--calendar-nav-clearance);
+    left: 0;
+    width: 100%;
+    height: var(--bottom-nav-clearance);
     background: linear-gradient(to bottom, transparent, var(--canvas));
     content: "";
     pointer-events: none;
-    transform: translateX(-50%);
   }
   .app-shell:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"]) .screen-transition {
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-bottom: var(--calendar-nav-clearance);
+    padding-bottom: var(--bottom-nav-clearance);
   }
   .app-shell:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"]) .bottom-nav {
-    position: fixed;
+    position: relative;
     z-index: 5;
-    bottom: max(14px, env(safe-area-inset-bottom));
-    left: 50%;
-    width: min(calc(100% - 32px), 358px);
-    margin: 0;
-    transform: translateX(-50%);
+    width: auto;
+    margin: auto 16px max(14px, env(safe-area-inset-bottom));
   }
 }
 
 @media (min-width: 768px) {
   .app-shell[data-preview-mode="mobile"]:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"]) {
-    --calendar-nav-clearance: calc(78px + max(14px, env(safe-area-inset-bottom)) + 28px);
+    --bottom-nav-clearance: calc(78px + max(14px, env(safe-area-inset-bottom)) + 28px);
+    position: relative;
     height: 100vh;
     height: 100dvh;
     overflow: hidden;
   }
   .app-shell[data-preview-mode="mobile"]:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"])::after {
-    position: fixed;
+    position: absolute;
     z-index: 4;
     bottom: 0;
-    left: 50%;
-    width: min(100%, 390px);
-    height: var(--calendar-nav-clearance);
+    left: 0;
+    width: 100%;
+    height: var(--bottom-nav-clearance);
     background: linear-gradient(to bottom, transparent, var(--canvas));
     content: "";
     pointer-events: none;
-    transform: translateX(-50%);
   }
   .app-shell[data-preview-mode="mobile"]:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"]) .screen-transition {
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-bottom: var(--calendar-nav-clearance);
+    padding-bottom: var(--bottom-nav-clearance);
   }
   .app-shell[data-preview-mode="mobile"]:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"]) .bottom-nav {
-    position: fixed;
+    position: relative;
     z-index: 5;
-    bottom: max(14px, env(safe-area-inset-bottom));
-    left: 50%;
-    width: min(calc(100% - 32px), 358px);
-    margin: 0;
-    transform: translateX(-50%);
+    width: auto;
+    margin: auto 16px max(14px, env(safe-area-inset-bottom));
   }
 }
