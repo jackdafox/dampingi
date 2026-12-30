@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { MotionConfig, motion } from 'motion/react'
 import { demoParentProfile } from './demo-data'
+import { demoServices, filterDemoServices } from './service-catalog'
 import { parseDemoProfile } from './profile-validation'
 import {
   getFullDateLabel,
@@ -11,7 +12,7 @@ import {
   isSampleAvailableDate,
 } from './calendar-model'
 
-type IconName = 'arrow' | 'calendar' | 'chevronLeft' | 'chevronRight' | 'device' | 'home' | 'list' | 'user'
+type IconName = 'arrow' | 'calendar' | 'chevronLeft' | 'chevronRight' | 'device' | 'home' | 'list' | 'search' | 'user'
 type PreviewMode = 'desktop' | 'mobile'
 type ScreenId = 'home' | 'service' | 'booking' | 'profile'
 type ParentProfile = { displayName: string; email: string }
@@ -26,7 +27,7 @@ const months = [
 
 const weekdays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
 
-function Icon({ name, className = '' }: { name: IconName; className?: string }) {
+function Icon({ name, className = '', variant = 'outline' }: { name: IconName; className?: string; variant?: 'outline' | 'solid' }) {
   const paths: Record<IconName, ReactNode> = {
     arrow: <><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>,
     calendar: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" /></>,
@@ -35,21 +36,29 @@ function Icon({ name, className = '' }: { name: IconName; className?: string }) 
     device: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
     home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-7h6v7" /></>,
     list: <><path d="M8 6h13M8 12h13M8 18h13" /><path d="M3 6h.01M3 12h.01M3 18h.01" /></>,
+    search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></>,
     user: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
   }
+  const solidPaths: Partial<Record<IconName, ReactNode>> = {
+    calendar: <><rect x="3" y="4" width="18" height="17" rx="3" /><rect x="7" y="2" width="2" height="5" rx="1" /><rect x="15" y="2" width="2" height="5" rx="1" /><path d="M3 9h18v2H3z" fill="var(--surface)" /><rect x="7" y="14" width="2" height="2" rx="1" fill="var(--surface)" /><rect x="11" y="14" width="2" height="2" rx="1" fill="var(--surface)" /><rect x="15" y="14" width="2" height="2" rx="1" fill="var(--surface)" /></>,
+    home: <path d="M12 2.8 2 11l1.5 1.7L5 11.5v8A2.5 2.5 0 0 0 7.5 22H10v-6h4v6h2.5A2.5 2.5 0 0 0 19 19.5v-8l1.5 1.2L22 11z M10 22v-6h4v6z" fillRule="evenodd" />,
+    list: <><circle cx="4.5" cy="6" r="1.5" /><circle cx="4.5" cy="12" r="1.5" /><circle cx="4.5" cy="18" r="1.5" /><rect x="9" y="4.5" width="12" height="3" rx="1.5" /><rect x="9" y="10.5" width="12" height="3" rx="1.5" /><rect x="9" y="16.5" width="12" height="3" rx="1.5" /></>,
+    user: <><circle cx="12" cy="7.5" r="4.5" /><path d="M3.5 21a8.5 8.5 0 0 1 17 0v1h-17z" /></>,
+  }
+  const solidIcon = variant === 'solid' && solidPaths[name] !== undefined
 
   return (
     <svg
       aria-hidden="true"
       className={className}
-      fill="none"
-      stroke="currentColor"
+      fill={solidIcon ? 'currentColor' : 'none'}
+      stroke={solidIcon ? 'none' : 'currentColor'}
       strokeLinecap="round"
       strokeLinejoin="round"
       strokeWidth="1.8"
       viewBox="0 0 24 24"
     >
-      {paths[name]}
+      {solidIcon ? solidPaths[name] : paths[name]}
     </svg>
   )
 }
@@ -111,30 +120,44 @@ function HomeScreen({ displayName, onOpenServices }: { displayName: string; onOp
 }
 
 function ServiceScreen({ avatarInitial, onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
+  const [query, setQuery] = useState('')
+  const services = filterDemoServices(demoServices, query)
+
   return (
     <>
       <ScreenHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
-      <main className="screen-content" id="main-content">
-        <h1>Nama layanan</h1>
-        <aside aria-label="Status kelayakan online" className="eligibility-note" role="note">
-          <span aria-hidden="true" className="info-mark">i</span>
-          <p><strong>Booking online belum dikonfirmasi</strong></p>
-        </aside>
-        <section aria-labelledby="service-details-title" className="content-section">
-          <h2 id="service-details-title">Informasi layanan</h2>
-          <p>Detail menunggu konfirmasi praktik.</p>
-        </section>
-        <section aria-labelledby="psychologist-title" className="content-section psychologist-section">
-          <h2 id="psychologist-title">Psikolog</h2>
-          <div className="provider provider-large">
-            <span aria-hidden="true" className="provider-avatar"><Icon name="user" /></span>
-            <strong>[Nama psikolog]</strong>
+      <main className="screen-content service-catalog-content" id="main-content">
+        <label className="service-search">
+          <Icon name="search" />
+          <input
+            aria-label="Cari layanan contoh"
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Cari Layanan"
+            type="search"
+            value={query}
+          />
+        </label>
+        <section aria-labelledby="service-category-title" className="service-category-section">
+          <h1 className="service-section-title" id="service-category-title">
+            Kategori Layanan
+            <span aria-hidden="true" className="service-section-arrow"><Icon name="chevronRight" /></span>
+          </h1>
+          <div aria-live="polite" className="service-card-list">
+            {services.map((service) => (
+              <article className="service-card" key={service.title}>
+                <h2>{service.title}</h2>
+                <p>{service.description}</p>
+              </article>
+            ))}
+            {services.length === 0 && <p className="service-empty">Layanan contoh tidak ditemukan.</p>}
           </div>
         </section>
-        <div>
-          <button className="primary-action" disabled type="button">Lihat psikolog</button>
-          <p className="action-note">Aktif setelah layanan dan profil psikolog dikonfirmasi.</p>
-        </div>
+        <section aria-labelledby="psychologist-title" className="psychologist-section">
+          <h2 className="service-section-title" id="psychologist-title">
+            Psikolog
+            <span aria-hidden="true" className="service-section-arrow"><Icon name="chevronRight" /></span>
+          </h2>
+        </section>
       </main>
     </>
   )
@@ -358,14 +381,22 @@ function BottomNavigation({ screen, onNavigate }: { screen: ScreenId; onNavigate
       {items.map((item) => (
         <button
           aria-current={screen === item.id ? 'page' : undefined}
-          aria-label={item.id === 'booking' ? 'Jadwal — kalender contoh' : undefined}
+          aria-label={item.id === 'booking' ? 'Jadwal — kalender contoh' : item.label}
           className={`nav-item${screen === item.id ? ' is-active' : ''}`}
           key={item.id}
           onClick={() => onNavigate(item.id)}
           type="button"
         >
-          <Icon name={item.icon} />
-          <span>{item.label}</span>
+          {screen === item.id && (
+            <motion.span
+              aria-hidden="true"
+              className="nav-selection-indicator"
+              layoutId="bottom-nav-selection"
+              transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+            />
+          )}
+          <Icon name={item.icon} variant="solid" />
+          <span className="nav-item-label">{item.label}</span>
         </button>
       ))}
     </nav>

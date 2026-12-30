@@ -411,6 +411,124 @@ h1 {
   color: var(--muted);
 }
 
+.service-catalog-content {
+  gap: 20px;
+  padding-top: 18px;
+}
+
+.service-search {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 12px;
+  margin-inline: 3px 4px;
+  padding-inline: 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.service-search svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.service-search input {
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  line-height: 50px;
+}
+
+.service-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.service-search:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.service-category-section {
+  display: grid;
+  gap: 18px;
+}
+
+.service-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+.service-section-arrow {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: #999;
+  color: #111;
+}
+
+.service-section-arrow svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2.4;
+}
+
+.service-card-list {
+  display: grid;
+  gap: 20px;
+}
+
+.service-card {
+  display: flex;
+  min-height: 164px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 20px;
+  border-radius: 15px;
+  background: #DADADA;
+  color: #111;
+}
+
+.service-card h2 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.25;
+}
+
+.service-card p {
+  margin: 0;
+  color: #626262;
+  font-size: 15px;
+}
+
+.service-empty {
+  margin: 0;
+  padding: 18px 0;
+  color: var(--muted);
+}
+
+.psychologist-section {
+  padding-bottom: 18px;
+}
+
 .profile-content {
   gap: 18px;
 }
@@ -708,37 +826,51 @@ h1 {
   bottom: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 3px;
-  margin-top: auto;
-  padding: 8px 8px max(8px, env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
+  gap: 0;
+  min-height: 72px;
+  margin: auto 20px max(16px, env(safe-area-inset-bottom));
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
   background: var(--surface);
 }
 
 .nav-item {
+  position: relative;
   display: flex;
-  min-height: 48px;
+  min-height: 64px;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 2px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 999px;
   background: transparent;
-  color: var(--muted);
-  font-size: 12px;
+  color: #6F706E;
   cursor: pointer;
 }
 
 .nav-item svg {
-  width: 19px;
-  height: 19px;
+  position: relative;
+  z-index: 1;
+  width: 24px;
+  height: 24px;
 }
 
-.nav-item.is-active {
-  background: var(--surface-soft);
-  color: var(--ink);
+.nav-item-label {
+  position: relative;
+  z-index: 1;
+  font-size: 10px;
   font-weight: 700;
+  line-height: 1.1;
+}
+
+.nav-selection-indicator {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--surface-soft);
 }
 
 .nav-item:disabled {
@@ -832,9 +964,12 @@ h1 {
     flex-direction: column;
     justify-content: flex-start;
     gap: 8px;
-    margin-top: 0;
+    min-height: 0;
+    margin: 0;
     padding: 24px 14px;
     border-top: 0;
+    border-radius: 0;
+    background: var(--surface);
   }
 
   .app-shell[data-preview-mode="desktop"] .nav-item {
@@ -843,7 +978,19 @@ h1 {
     justify-content: flex-start;
     gap: 12px;
     padding-inline: 14px;
+    border-radius: 10px;
     text-align: left;
+  }
+
+  .app-shell[data-preview-mode="desktop"] .nav-item-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    clip-path: none;
+    font-size: 12px;
+    white-space: normal;
   }
 
   .app-shell[data-preview-mode="desktop"] .calendar-card {
