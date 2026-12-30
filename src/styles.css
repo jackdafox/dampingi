@@ -500,12 +500,18 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 42px); line-height: 1.12; letter-spa
 }
 
 @media (max-width: 767px) {
+  html, body, #root {
+    height: 100vh;
+    height: 100svh;
+    min-height: 0;
+    overflow: hidden;
+  }
   .viewport-toggle { display: none; }
   .app-shell:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"]) {
     --bottom-nav-clearance: calc(78px + max(14px, env(safe-area-inset-bottom)) + 28px);
     position: relative;
     height: 100vh;
-    height: 100dvh;
+    height: 100svh;
     overflow: hidden;
   }
   .app-shell:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"])::after {
@@ -537,7 +543,7 @@ h1 { margin: 0; font-size: clamp(34px, 8vw, 42px); line-height: 1.12; letter-spa
     --bottom-nav-clearance: calc(78px + max(14px, env(safe-area-inset-bottom)) + 28px);
     position: relative;
     height: 100vh;
-    height: 100dvh;
+    height: 100svh;
     overflow: hidden;
   }
   .app-shell[data-preview-mode="mobile"]:is([data-screen="booking"], [data-screen="home"], [data-screen="service"], [data-screen="profile"])::after {
