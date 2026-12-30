@@ -1,7 +1,9 @@
 'use client'
 
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { MotionConfig, motion } from 'motion/react'
+import { demoParentProfile } from './demo-data'
+import { parseDemoProfile } from './profile-validation'
 import {
   getFullDateLabel,
   getMonthGrid,
@@ -12,7 +14,9 @@ import {
 type IconName = 'arrow' | 'calendar' | 'chevronLeft' | 'chevronRight' | 'device' | 'home' | 'list' | 'user'
 type PreviewMode = 'desktop' | 'mobile'
 type ScreenId = 'home' | 'service' | 'booking' | 'profile'
-type PreviewProps = { previewMode: PreviewMode; onTogglePreview: () => void }
+type ParentProfile = { displayName: string; email: string }
+type ProfileConnection = 'loading' | 'connected' | 'unavailable'
+type PreviewProps = { avatarInitial: string; previewMode: PreviewMode; onTogglePreview: () => void }
 
 const months = [
   { year: 2026, monthIndex: 11 },
@@ -67,7 +71,7 @@ function ViewportToggle({ mode, onToggle }: { mode: PreviewMode; onToggle: () =>
   )
 }
 
-function ScreenHeader({ onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
+function ScreenHeader({ avatarInitial, onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
   return (
     <header className="app-header">
       <button className="icon-button back-button" onClick={onBack} type="button" aria-label="Kembali ke layar sebelumnya">
@@ -75,17 +79,17 @@ function ScreenHeader({ onBack, previewMode, onTogglePreview }: PreviewProps & {
       </button>
       <span className="wordmark">DAMPINGI</span>
       <ViewportToggle mode={previewMode} onToggle={onTogglePreview} />
-      <span aria-label="Profil contoh Alya" className="avatar" role="img">A</span>
+      <span aria-label={`Profil contoh ${avatarInitial}`} className="avatar" role="img">{avatarInitial}</span>
     </header>
   )
 }
 
-function HomeScreen({ onOpenServices }: { onOpenServices: () => void }) {
+function HomeScreen({ displayName, onOpenServices }: { displayName: string; onOpenServices: () => void }) {
   return (
     <main className="screen-content" id="main-content">
       <section aria-labelledby="greeting-title" className="greeting">
         <p className="eyebrow"><time dateTime="2026-12-30">RABU, 30 DESEMBER 2026</time></p>
-        <h1 id="greeting-title">Halo, Alya</h1>
+        <h1 id="greeting-title">Halo, {displayName}</h1>
       </section>
 
       <section aria-labelledby="appointment-title" className="appointment-card">
@@ -106,10 +110,10 @@ function HomeScreen({ onOpenServices }: { onOpenServices: () => void }) {
   )
 }
 
-function ServiceScreen({ onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
+function ServiceScreen({ avatarInitial, onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
   return (
     <>
-      <ScreenHeader onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
+      <ScreenHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
       <main className="screen-content" id="main-content">
         <h1>Nama layanan</h1>
         <aside aria-label="Status kelayakan online" className="eligibility-note" role="note">
@@ -136,7 +140,7 @@ function ServiceScreen({ onBack, previewMode, onTogglePreview }: PreviewProps & 
   )
 }
 
-function CalendarScreen({ onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
+function CalendarScreen({ avatarInitial, onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
   const [monthPosition, setMonthPosition] = useState(1)
   const [selectedDate, setSelectedDate] = useState('')
   const { year, monthIndex } = months[monthPosition]
@@ -150,7 +154,7 @@ function CalendarScreen({ onBack, previewMode, onTogglePreview }: PreviewProps &
 
   return (
     <>
-      <ScreenHeader onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
+      <ScreenHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
       <main className="screen-content calendar-content" id="main-content">
         <h1>Pilih tanggal</h1>
         <p className="booking-context"><strong>[Nama layanan] · [Nama psikolog]</strong></p>
@@ -214,12 +218,139 @@ function CalendarScreen({ onBack, previewMode, onTogglePreview }: PreviewProps &
   )
 }
 
+function ProfileScreen({
+  avatarInitial,
+  onBack,
+  onSave,
+  onTogglePreview,
+  previewMode,
+  profileConnection,
+  profile,
+}: PreviewProps & {
+  onBack: () => void
+  onSave: (profile: ParentProfile) => Promise<ParentProfile>
+  profile: ParentProfile
+  profileConnection: ProfileConnection
+}) {
+  const [isEditing, setIsEditing] = useState(false)
+  const [isSaving, setIsSaving] = useState(false)
+  const [draft, setDraft] = useState(profile)
+  const [status, setStatus] = useState('')
+
+  function startEditing() {
+    setDraft(profile)
+    setStatus('')
+    setIsEditing(true)
+  }
+
+  function cancelEditing() {
+    setDraft(profile)
+    setStatus('')
+    setIsEditing(false)
+  }
+
+  async function saveProfile(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const nextProfile = {
+      displayName: draft.displayName.trim(),
+      email: draft.email.trim(),
+    }
+
+    if (!parseDemoProfile(nextProfile)) {
+      setStatus('Gunakan nama dan email fiktif yang berakhiran @example.test.')
+      return
+    }
+
+    setIsSaving(true)
+    setStatus('Menyimpan ke Supabase…')
+    try {
+      const savedProfile = await onSave(nextProfile)
+      setDraft(savedProfile)
+      setStatus('Perubahan tersimpan di Supabase.')
+      setIsEditing(false)
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Gagal menyimpan ke Supabase. Coba lagi.')
+    } finally {
+      setIsSaving(false)
+    }
+  }
+
+  return (
+    <>
+      <ScreenHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
+      <main className="screen-content profile-content" id="main-content">
+        <h1>Profil</h1>
+        <section aria-label="Ringkasan profil contoh" className="profile-overview">
+          <span aria-hidden="true" className="profile-avatar">{avatarInitial}</span>
+          <div>
+            <p className="profile-name">{profile.displayName}</p>
+            <span className="profile-example-label">Contoh fiktif</span>
+          </div>
+        </section>
+
+        {isEditing ? (
+          <form className="profile-form" onSubmit={saveProfile}>
+            <div className="profile-field">
+              <label htmlFor="profile-name">Nama</label>
+              <input
+                autoComplete="off"
+                id="profile-name"
+                maxLength={80}
+                onChange={(event) => setDraft((current) => ({ ...current, displayName: event.target.value }))}
+                required
+                value={draft.displayName}
+              />
+            </div>
+            <div className="profile-field">
+              <label htmlFor="profile-email">Email</label>
+              <input
+                autoComplete="off"
+                id="profile-email"
+                maxLength={254}
+                onChange={(event) => setDraft((current) => ({ ...current, email: event.target.value }))}
+                pattern="[^\s@]+@example[.]test"
+                required
+                title="Gunakan email fiktif yang berakhiran @example.test."
+                type="email"
+                value={draft.email}
+              />
+            </div>
+            <div className="profile-actions">
+              <button className="profile-secondary" disabled={isSaving} onClick={cancelEditing} type="button">Batal</button>
+              <button className="primary-action" disabled={isSaving} type="submit">{isSaving ? 'Menyimpan…' : 'Simpan'}</button>
+            </div>
+          </form>
+        ) : (
+          <>
+            <dl className="profile-details">
+              <div className="profile-detail">
+                <dt>Nama</dt>
+                <dd>{profile.displayName}</dd>
+              </div>
+              <div className="profile-detail">
+                <dt>Email</dt>
+                <dd>{profile.email}</dd>
+              </div>
+            </dl>
+            <button className="primary-action" disabled={profileConnection !== 'connected'} onClick={startEditing} type="button">Ubah profil</button>
+          </>
+        )}
+
+        <p className="profile-note">Profil ini adalah akun contoh bersama. Gunakan data fiktif; hanya email @example.test diterima.</p>
+        <p aria-live="polite" className={`profile-status${profileConnection === 'unavailable' ? ' is-error' : ''}`} role="status">
+          {status || (profileConnection === 'loading' ? 'Memuat profil demo dari Supabase…' : profileConnection === 'unavailable' ? 'Supabase tidak tersedia. Profil belum dapat dimuat.' : '')}
+        </p>
+      </main>
+    </>
+  )
+}
+
 function BottomNavigation({ screen, onNavigate }: { screen: ScreenId; onNavigate: (screen: ScreenId) => void }) {
-  const items: { id: ScreenId; icon: IconName; label: string; disabled?: boolean }[] = [
+  const items: { id: ScreenId; icon: IconName; label: string }[] = [
     { id: 'home', icon: 'home', label: 'Beranda' },
     { id: 'service', icon: 'list', label: 'Layanan' },
     { id: 'booking', icon: 'calendar', label: 'Jadwal' },
-    { id: 'profile', icon: 'user', label: 'Profil', disabled: true },
+    { id: 'profile', icon: 'user', label: 'Profil' },
   ]
 
   return (
@@ -229,7 +360,6 @@ function BottomNavigation({ screen, onNavigate }: { screen: ScreenId; onNavigate
           aria-current={screen === item.id ? 'page' : undefined}
           aria-label={item.id === 'booking' ? 'Jadwal — kalender contoh' : undefined}
           className={`nav-item${screen === item.id ? ' is-active' : ''}`}
-          disabled={item.disabled}
           key={item.id}
           onClick={() => onNavigate(item.id)}
           type="button"
@@ -245,11 +375,71 @@ function BottomNavigation({ screen, onNavigate }: { screen: ScreenId; onNavigate
 export default function App() {
   const [screen, setScreen] = useState<ScreenId>('home')
   const [previewMode, setPreviewMode] = useState<PreviewMode>('desktop')
+  const [profile, setProfile] = useState<ParentProfile>(() => ({
+    displayName: demoParentProfile.displayName.replace(' (contoh fiktif)', ''),
+    email: demoParentProfile.email,
+  }))
+  const [profileConnection, setProfileConnection] = useState<ProfileConnection>('loading')
+  const avatarInitial = profile.displayName.trim().charAt(0).toUpperCase() || 'A'
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function loadProfile() {
+      try {
+        const response = await fetch('/api/profile', { cache: 'no-store', signal: controller.signal })
+        const payload: unknown = await response.json()
+        if (!response.ok || typeof payload !== 'object' || payload === null) {
+          throw new Error('Profile request failed')
+        }
+
+        const loadedProfile = parseDemoProfile((payload as { profile?: unknown }).profile)
+        if (!loadedProfile) throw new Error('Profile response invalid')
+
+        setProfile(loadedProfile)
+        setProfileConnection('connected')
+      } catch {
+        if (!controller.signal.aborted) setProfileConnection('unavailable')
+      }
+    }
+
+    void loadProfile()
+    return () => controller.abort()
+  }, [])
 
   function navigate(nextScreen: ScreenId) {
-    if (nextScreen === 'profile') return
     setScreen(nextScreen)
     window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
+  async function saveProfile(nextProfile: ParentProfile): Promise<ParentProfile> {
+    const validatedProfile = parseDemoProfile(nextProfile)
+    if (!validatedProfile) throw new Error('Gunakan nama dan email fiktif berakhiran @example.test.')
+
+    let response: Response
+    try {
+      response = await fetch('/api/profile', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(validatedProfile),
+        cache: 'no-store',
+      })
+    } catch {
+      throw new Error('Tidak dapat terhubung ke Supabase. Coba lagi.')
+    }
+
+    const payload: unknown = await response.json().catch(() => null)
+    if (!response.ok || typeof payload !== 'object' || payload === null) {
+      if (response.status === 409) throw new Error('Email demo ini sudah digunakan.')
+      throw new Error('Gagal menyimpan ke Supabase. Coba lagi.')
+    }
+
+    const savedProfile = parseDemoProfile((payload as { profile?: unknown }).profile)
+    if (!savedProfile) throw new Error('Respons Supabase tidak valid. Coba lagi.')
+
+    setProfile(savedProfile)
+    setProfileConnection('connected')
+    return savedProfile
   }
 
   function togglePreview() {
@@ -265,7 +455,7 @@ export default function App() {
           <header className="app-header home-header">
             <span className="wordmark">DAMPINGI</span>
             <ViewportToggle mode={previewMode} onToggle={togglePreview} />
-            <span aria-label="Profil contoh Alya" className="avatar" role="img">A</span>
+            <span aria-label={`Profil contoh ${profile.displayName}`} className="avatar" role="img">{avatarInitial}</span>
           </header>
         )}
         <motion.div
@@ -275,9 +465,10 @@ export default function App() {
           key={screen}
           transition={{ duration: 0.16, ease: 'easeOut' }}
         >
-          {screen === 'home' && <HomeScreen onOpenServices={() => navigate('service')} />}
-          {screen === 'service' && <ServiceScreen onBack={() => navigate('home')} onTogglePreview={togglePreview} previewMode={previewMode} />}
-          {screen === 'booking' && <CalendarScreen onBack={() => navigate('service')} onTogglePreview={togglePreview} previewMode={previewMode} />}
+          {screen === 'home' && <HomeScreen displayName={profile.displayName} onOpenServices={() => navigate('service')} />}
+          {screen === 'service' && <ServiceScreen avatarInitial={avatarInitial} onBack={() => navigate('home')} onTogglePreview={togglePreview} previewMode={previewMode} />}
+          {screen === 'booking' && <CalendarScreen avatarInitial={avatarInitial} onBack={() => navigate('service')} onTogglePreview={togglePreview} previewMode={previewMode} />}
+          {screen === 'profile' && <ProfileScreen avatarInitial={avatarInitial} onBack={() => navigate('home')} onSave={saveProfile} onTogglePreview={togglePreview} previewMode={previewMode} profile={profile} profileConnection={profileConnection} />}
         </motion.div>
         <BottomNavigation onNavigate={navigate} screen={screen} />
       </div>

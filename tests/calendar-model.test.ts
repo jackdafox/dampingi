@@ -18,7 +18,12 @@ test('only the labeled January demo dates are marked sample-available', () => {
   assert.equal(isSampleAvailableDate('2027-01-04'), true)
   assert.equal(isSampleAvailableDate('2027-01-06'), true)
   assert.equal(isSampleAvailableDate('2027-01-07'), true)
+  assert.equal(isSampleAvailableDate('2027-01-11'), true)
+  assert.equal(isSampleAvailableDate('2027-01-13'), true)
+  assert.equal(isSampleAvailableDate('2027-01-14'), true)
+  assert.equal(isSampleAvailableDate('2027-01-18'), true)
   assert.equal(isSampleAvailableDate('2027-01-05'), false)
+  assert.equal(isSampleAvailableDate('2027-01-12'), false)
   assert.equal(isSampleAvailableDate('2027-02-04'), false)
 })
 
