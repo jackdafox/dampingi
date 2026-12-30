@@ -48,16 +48,7 @@ function Icon({ name, className = '', variant = 'outline' }: { name: IconName; c
   const solidIcon = variant === 'solid' && solidPaths[name] !== undefined
 
   return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill={solidIcon ? 'currentColor' : 'none'}
-      stroke={solidIcon ? 'none' : 'currentColor'}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth="1.8"
-      viewBox="0 0 24 24"
-    >
+    <svg aria-hidden="true" className={className} fill={solidIcon ? 'currentColor' : 'none'} stroke={solidIcon ? 'none' : 'currentColor'} strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8" viewBox="0 0 24 24">
       {solidIcon ? solidPaths[name] : paths[name]}
     </svg>
   )
@@ -67,25 +58,21 @@ function ViewportToggle({ mode, onToggle }: { mode: PreviewMode; onToggle: () =>
   const nextMode = mode === 'desktop' ? 'mobile' : 'desktop'
 
   return (
-    <button
-      aria-label={`Ubah ke tampilan ${nextMode}`}
-      aria-pressed={mode === 'mobile'}
-      className="viewport-toggle"
-      onClick={onToggle}
-      type="button"
-    >
+    <button aria-label={`Ubah ke tampilan ${nextMode}`} aria-pressed={mode === 'mobile'} className="viewport-toggle" onClick={onToggle} type="button">
       <Icon name="device" />
       <span>{mode === 'desktop' ? 'Mobile' : 'Desktop'}</span>
     </button>
   )
 }
 
-function ScreenHeader({ avatarInitial, onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
+function AppHeader({ avatarInitial, onBack, previewMode, onTogglePreview }: PreviewProps & { onBack?: () => void }) {
   return (
-    <header className="app-header">
-      <button className="icon-button back-button" onClick={onBack} type="button" aria-label="Kembali ke layar sebelumnya">
-        <Icon name="chevronLeft" />
-      </button>
+    <header className={`app-header${onBack ? ' has-back' : ''}`}>
+      {onBack && (
+        <button aria-label="Kembali ke layar sebelumnya" className="icon-button back-button" onClick={onBack} type="button">
+          <Icon name="chevronLeft" />
+        </button>
+      )}
       <span className="wordmark">DAMPINGI</span>
       <ViewportToggle mode={previewMode} onToggle={onTogglePreview} />
       <span aria-label={`Profil contoh ${avatarInitial}`} className="avatar" role="img">{avatarInitial}</span>
@@ -95,26 +82,40 @@ function ScreenHeader({ avatarInitial, onBack, previewMode, onTogglePreview }: P
 
 function HomeScreen({ displayName, onOpenServices }: { displayName: string; onOpenServices: () => void }) {
   return (
-    <main className="screen-content" id="main-content">
-      <section aria-labelledby="greeting-title" className="greeting">
-        <p className="eyebrow"><time dateTime="2026-12-30">RABU, 30 DESEMBER 2026</time></p>
+    <main className="screen-content home-screen" id="main-content">
+      <section aria-labelledby="greeting-title" className="home-intro">
+        <p className="greeting-date"><time dateTime="2026-12-30">Rabu, 30 Desember 2026</time></p>
         <h1 id="greeting-title">Halo, {displayName}</h1>
+        <p className="intro-copy">Lihat agenda contoh dan lanjutkan dari sini.</p>
       </section>
 
-      <section aria-labelledby="appointment-title" className="appointment-card">
-        <p className="section-label">Sesi berikutnya</p>
+      <section aria-labelledby="appointment-title" className="appointment-panel">
+        <div className="panel-heading">
+          <p className="section-label">Agenda berikutnya</p>
+          <span className="sample-tag">Contoh</span>
+        </div>
         <h2 id="appointment-title">Konsultasi orang tua</h2>
-        <p className="provider"><span aria-hidden="true" className="provider-avatar"><Icon name="user" /></span>[Nama psikolog]</p>
-        <div className="appointment-time">
-          <Icon name="calendar" />
-          <time dateTime="2027-01-06T15:30:00+07:00">Rabu, 6 Januari 2027 · 15.30 WIB</time>
+        <p className="provider-line"><span aria-hidden="true" className="provider-avatar"><Icon name="user" /></span>[Nama psikolog]</p>
+        <div className="appointment-divider" />
+        <div className="appointment-date-block">
+          <div aria-hidden="true" className="date-tile"><strong>06</strong><span>JAN</span></div>
+          <div className="date-copy">
+            <time dateTime="2027-01-06T15:30:00+07:00">Rabu, 6 Januari 2027</time>
+            <span>15.30 WIB</span>
+          </div>
+          <Icon className="appointment-calendar-icon" name="calendar" />
         </div>
       </section>
 
-      <button className="primary-action" onClick={onOpenServices} type="button">
-        Jadwalkan konsultasi
-        <Icon name="arrow" />
-      </button>
+      <section aria-labelledby="home-next-step" className="home-next-step">
+        <div>
+          <p className="section-label">Ingin melihat pilihan?</p>
+          <h2 id="home-next-step">Jelajahi layanan</h2>
+        </div>
+        <button aria-label="Buka layanan contoh" className="round-action" onClick={onOpenServices} type="button">
+          <Icon name="arrow" />
+        </button>
+      </section>
     </main>
   )
 }
@@ -125,38 +126,44 @@ function ServiceScreen({ avatarInitial, onBack, previewMode, onTogglePreview }: 
 
   return (
     <>
-      <ScreenHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
-      <main className="screen-content service-catalog-content" id="main-content">
+      <AppHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
+      <main className="screen-content service-screen" id="main-content">
+        <section className="screen-intro" aria-labelledby="service-title">
+          <h1 id="service-title">Layanan</h1>
+          <p className="intro-copy">Kategori di bawah hanya contoh. Detail dan ketersediaan menunggu konfirmasi praktik.</p>
+        </section>
+
         <label className="service-search">
           <Icon name="search" />
-          <input
-            aria-label="Cari layanan contoh"
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Cari Layanan"
-            type="search"
-            value={query}
-          />
+          <input aria-label="Cari layanan contoh" onChange={(event) => setQuery(event.target.value)} placeholder="Cari layanan contoh" type="search" value={query} />
         </label>
-        <section aria-labelledby="service-category-title" className="service-category-section">
-          <h1 className="service-section-title" id="service-category-title">
-            Kategori Layanan
-            <span aria-hidden="true" className="service-section-arrow"><Icon name="chevronRight" /></span>
-          </h1>
-          <div aria-live="polite" className="service-card-list">
-            {services.map((service) => (
-              <article className="service-card" key={service.title}>
-                <h2>{service.title}</h2>
-                <p>{service.description}</p>
+
+        <section aria-labelledby="service-category-title" className="service-list-section">
+          <div className="section-heading-row">
+            <h2 id="service-category-title">Kategori layanan</h2>
+            <span className="count-label">{services.length} contoh</span>
+          </div>
+          <div aria-live="polite" className="service-list">
+            {services.map((service, index) => (
+              <article className="service-row" key={service.title}>
+                <span aria-hidden="true" className="service-index">0{index + 1}</span>
+                <div className="service-row-copy">
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                </div>
+                <span aria-hidden="true" className="service-row-mark" />
               </article>
             ))}
             {services.length === 0 && <p className="service-empty">Layanan contoh tidak ditemukan.</p>}
           </div>
         </section>
-        <section aria-labelledby="psychologist-title" className="psychologist-section">
-          <h2 className="service-section-title" id="psychologist-title">
-            Psikolog
-            <span aria-hidden="true" className="service-section-arrow"><Icon name="chevronRight" /></span>
-          </h2>
+
+        <section aria-labelledby="psychologist-title" className="availability-note">
+          <span aria-hidden="true" className="note-mark">i</span>
+          <div>
+            <h2 id="psychologist-title">Informasi psikolog</h2>
+            <p>Profil dan ketersediaan layanan online belum dikonfirmasi.</p>
+          </div>
         </section>
       </main>
     </>
@@ -168,7 +175,6 @@ function CalendarScreen({ avatarInitial, onBack, previewMode, onTogglePreview }:
   const [selectedDate, setSelectedDate] = useState('')
   const { year, monthIndex } = months[monthPosition]
   const days = getMonthGrid(year, monthIndex)
-  const sampleDates = days.filter((day) => day.inMonth && isSampleAvailableDate(day.isoDate))
 
   function changeMonth(direction: -1 | 1) {
     setMonthPosition((position) => Math.min(months.length - 1, Math.max(0, position + direction)))
@@ -177,29 +183,25 @@ function CalendarScreen({ avatarInitial, onBack, previewMode, onTogglePreview }:
 
   return (
     <>
-      <ScreenHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
-      <main className="screen-content calendar-content" id="main-content">
-        <h1>Pilih tanggal</h1>
-        <p className="booking-context"><strong>[Nama layanan] · [Nama psikolog]</strong></p>
-        <section aria-labelledby="month-title" className="calendar-card">
+      <AppHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
+      <main className="screen-content calendar-screen" id="main-content">
+        <section aria-labelledby="calendar-title" className="screen-intro">
+          <h1 id="calendar-title">Pilih tanggal</h1>
+          <p className="intro-copy">Tanggal bertanda titik adalah data contoh, bukan ketersediaan nyata.</p>
+        </section>
+
+        <div className="booking-context">
+          <span className="context-icon"><Icon name="calendar" /></span>
+          <div><span>Layanan · Psikolog</span><strong>[Nama layanan] · [Nama psikolog]</strong></div>
+        </div>
+
+        <section aria-labelledby="month-title" className="calendar-panel">
           <div className="calendar-heading">
-            <button
-              aria-label="Bulan sebelumnya"
-              className="month-button"
-              disabled={monthPosition === 0}
-              onClick={() => changeMonth(-1)}
-              type="button"
-            >
+            <button aria-label="Bulan sebelumnya" className="month-button" disabled={monthPosition === 0} onClick={() => changeMonth(-1)} type="button">
               <Icon name="chevronLeft" />
             </button>
             <h2 id="month-title">{getMonthLabel(year, monthIndex)}</h2>
-            <button
-              aria-label="Bulan berikutnya"
-              className="month-button"
-              disabled={monthPosition === months.length - 1}
-              onClick={() => changeMonth(1)}
-              type="button"
-            >
+            <button aria-label="Bulan berikutnya" className="month-button" disabled={monthPosition === months.length - 1} onClick={() => changeMonth(1)} type="button">
               <Icon name="chevronRight" />
             </button>
           </div>
@@ -226,16 +228,13 @@ function CalendarScreen({ avatarInitial, onBack, previewMode, onTogglePreview }:
               )
             })}
           </div>
-          <p className="calendar-legend"><span aria-hidden="true" className="legend-dot" />Tanda titik menandai contoh tanggal.</p>
-          {sampleDates.length === 0 && <p className="empty-month">Tidak ada tanggal contoh pada bulan ini.</p>}
+          <div className="calendar-legend"><span aria-hidden="true" className="legend-dot" />Titik = tanggal contoh</div>
         </section>
 
-        {selectedDate && <p aria-live="polite" className="selected-date">Contoh tanggal dipilih: {getFullDateLabel(selectedDate)}. Pilihan waktu belum tersedia.</p>}
-        <div>
-          <button className="primary-action" disabled type="button">
-            Pilih waktu
-          </button>
-        </div>
+        <p aria-live="polite" className={`calendar-status${selectedDate ? ' has-selection' : ''}`}>
+          {selectedDate ? `Contoh tanggal dipilih: ${getFullDateLabel(selectedDate)}. Pilihan waktu belum tersedia.` : 'Pilihan waktu dan pemesanan belum tersedia pada prototipe ini.'}
+        </p>
+        <button className="primary-action" disabled type="button">Pilih waktu</button>
       </main>
     </>
   )
@@ -274,10 +273,7 @@ function ProfileScreen({
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const nextProfile = {
-      displayName: draft.displayName.trim(),
-      email: draft.email.trim(),
-    }
+    const nextProfile = { displayName: draft.displayName.trim(), email: draft.email.trim() }
 
     if (!parseDemoProfile(nextProfile)) {
       setStatus('Gunakan nama dan email fiktif yang berakhiran @example.test.')
@@ -300,43 +296,28 @@ function ProfileScreen({
 
   return (
     <>
-      <ScreenHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
-      <main className="screen-content profile-content" id="main-content">
-        <h1>Profil</h1>
+      <AppHeader avatarInitial={avatarInitial} onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
+      <main className="screen-content profile-screen" id="main-content">
+        <section aria-labelledby="profile-title" className="screen-intro">
+          <h1 id="profile-title">Profil</h1>
+          <p className="intro-copy">Data fiktif untuk meninjau tampilan profil.</p>
+        </section>
+
         <section aria-label="Ringkasan profil contoh" className="profile-overview">
           <span aria-hidden="true" className="profile-avatar">{avatarInitial}</span>
-          <div>
-            <p className="profile-name">{profile.displayName}</p>
-            <span className="profile-example-label">Contoh fiktif</span>
-          </div>
+          <div className="profile-overview-copy"><p className="profile-name">{profile.displayName}</p><span className="profile-example-label">Akun contoh bersama</span></div>
+          <span className="profile-status-mark" aria-hidden="true"><Icon name="user" /></span>
         </section>
 
         {isEditing ? (
           <form className="profile-form" onSubmit={saveProfile}>
             <div className="profile-field">
               <label htmlFor="profile-name">Nama</label>
-              <input
-                autoComplete="off"
-                id="profile-name"
-                maxLength={80}
-                onChange={(event) => setDraft((current) => ({ ...current, displayName: event.target.value }))}
-                required
-                value={draft.displayName}
-              />
+              <input autoComplete="off" id="profile-name" maxLength={80} onChange={(event) => setDraft((current) => ({ ...current, displayName: event.target.value }))} required value={draft.displayName} />
             </div>
             <div className="profile-field">
               <label htmlFor="profile-email">Email</label>
-              <input
-                autoComplete="off"
-                id="profile-email"
-                maxLength={254}
-                onChange={(event) => setDraft((current) => ({ ...current, email: event.target.value }))}
-                pattern="[^\s@]+@example[.]test"
-                required
-                title="Gunakan email fiktif yang berakhiran @example.test."
-                type="email"
-                value={draft.email}
-              />
+              <input autoComplete="off" id="profile-email" maxLength={254} onChange={(event) => setDraft((current) => ({ ...current, email: event.target.value }))} pattern="[^\s@]+@example[.]test" required title="Gunakan email fiktif yang berakhiran @example.test." type="email" value={draft.email} />
             </div>
             <div className="profile-actions">
               <button className="profile-secondary" disabled={isSaving} onClick={cancelEditing} type="button">Batal</button>
@@ -346,20 +327,14 @@ function ProfileScreen({
         ) : (
           <>
             <dl className="profile-details">
-              <div className="profile-detail">
-                <dt>Nama</dt>
-                <dd>{profile.displayName}</dd>
-              </div>
-              <div className="profile-detail">
-                <dt>Email</dt>
-                <dd>{profile.email}</dd>
-              </div>
+              <div className="profile-detail"><dt>Nama</dt><dd>{profile.displayName}</dd></div>
+              <div className="profile-detail"><dt>Email</dt><dd>{profile.email}</dd></div>
             </dl>
-            <button className="primary-action" disabled={profileConnection !== 'connected'} onClick={startEditing} type="button">Ubah profil</button>
+            <button className="primary-action profile-edit-action" disabled={profileConnection !== 'connected'} onClick={startEditing} type="button">Ubah profil</button>
           </>
         )}
 
-        <p className="profile-note">Profil ini adalah akun contoh bersama. Gunakan data fiktif; hanya email @example.test diterima.</p>
+        <p className="profile-note">Profil contoh bersama. Gunakan data fiktif; hanya email @example.test diterima.</p>
         <p aria-live="polite" className={`profile-status${profileConnection === 'unavailable' ? ' is-error' : ''}`} role="status">
           {status || (profileConnection === 'loading' ? 'Memuat profil demo dari Supabase…' : profileConnection === 'unavailable' ? 'Supabase tidak tersedia. Profil belum dapat dimuat.' : '')}
         </p>
@@ -379,22 +354,8 @@ function BottomNavigation({ screen, onNavigate }: { screen: ScreenId; onNavigate
   return (
     <nav aria-label="Navigasi utama" className="bottom-nav">
       {items.map((item) => (
-        <button
-          aria-current={screen === item.id ? 'page' : undefined}
-          aria-label={item.id === 'booking' ? 'Jadwal — kalender contoh' : item.label}
-          className={`nav-item${screen === item.id ? ' is-active' : ''}`}
-          key={item.id}
-          onClick={() => onNavigate(item.id)}
-          type="button"
-        >
-          {screen === item.id && (
-            <motion.span
-              aria-hidden="true"
-              className="nav-selection-indicator"
-              layoutId="bottom-nav-selection"
-              transition={{ type: 'spring', stiffness: 420, damping: 36 }}
-            />
-          )}
+        <button aria-current={screen === item.id ? 'page' : undefined} aria-label={item.id === 'booking' ? 'Jadwal — kalender contoh' : item.label} className={`nav-item${screen === item.id ? ' is-active' : ''}`} key={item.id} onClick={() => onNavigate(item.id)} type="button">
+          {screen === item.id && <motion.span aria-hidden="true" className="nav-selection-indicator" layoutId="bottom-nav-selection" transition={{ type: 'spring', stiffness: 420, damping: 36 }} />}
           <Icon name={item.icon} variant="solid" />
           <span className="nav-item-label">{item.label}</span>
         </button>
@@ -420,13 +381,9 @@ export default function App() {
       try {
         const response = await fetch('/api/profile', { cache: 'no-store', signal: controller.signal })
         const payload: unknown = await response.json()
-        if (!response.ok || typeof payload !== 'object' || payload === null) {
-          throw new Error('Profile request failed')
-        }
-
+        if (!response.ok || typeof payload !== 'object' || payload === null) throw new Error('Profile request failed')
         const loadedProfile = parseDemoProfile((payload as { profile?: unknown }).profile)
         if (!loadedProfile) throw new Error('Profile response invalid')
-
         setProfile(loadedProfile)
         setProfileConnection('connected')
       } catch {
@@ -464,10 +421,8 @@ export default function App() {
       if (response.status === 409) throw new Error('Email demo ini sudah digunakan.')
       throw new Error('Gagal menyimpan ke Supabase. Coba lagi.')
     }
-
     const savedProfile = parseDemoProfile((payload as { profile?: unknown }).profile)
     if (!savedProfile) throw new Error('Respons Supabase tidak valid. Coba lagi.')
-
     setProfile(savedProfile)
     setProfileConnection('connected')
     return savedProfile
@@ -479,23 +434,13 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="app-shell bg-canvas font-sans text-ink" data-preview-mode={previewMode}>
+      <div className="app-shell" data-preview-mode={previewMode} data-screen={screen}>
         <a className="skip-link" href="#main-content">Lewati ke konten</a>
-        <aside aria-label="Informasi contoh" className="demo-banner">Contoh fiktif · bukan jadwal tersedia</aside>
-        {screen === 'home' && (
-          <header className="app-header home-header">
-            <span className="wordmark">DAMPINGI</span>
-            <ViewportToggle mode={previewMode} onToggle={togglePreview} />
-            <span aria-label={`Profil contoh ${profile.displayName}`} className="avatar" role="img">{avatarInitial}</span>
-          </header>
-        )}
-        <motion.div
-          animate={{ opacity: 1, y: 0 }}
-          className="screen-transition min-h-0 flex-1"
-          initial={{ opacity: 0, y: 4 }}
-          key={screen}
-          transition={{ duration: 0.16, ease: 'easeOut' }}
-        >
+        <aside aria-label="Informasi contoh" className="demo-banner"><span>Ruang demo</span><span>Contoh fiktif · bukan jadwal tersedia</span></aside>
+        {screen === 'home' ? (
+          <AppHeader avatarInitial={avatarInitial} onTogglePreview={togglePreview} previewMode={previewMode} />
+        ) : null}
+        <motion.div animate={{ opacity: 1, y: 0 }} className="screen-transition" initial={{ opacity: 0, y: 4 }} key={screen} transition={{ duration: 0.16, ease: 'easeOut' }}>
           {screen === 'home' && <HomeScreen displayName={profile.displayName} onOpenServices={() => navigate('service')} />}
           {screen === 'service' && <ServiceScreen avatarInitial={avatarInitial} onBack={() => navigate('home')} onTogglePreview={togglePreview} previewMode={previewMode} />}
           {screen === 'booking' && <CalendarScreen avatarInitial={avatarInitial} onBack={() => navigate('service')} onTogglePreview={togglePreview} previewMode={previewMode} />}
