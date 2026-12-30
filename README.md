@@ -1,6 +1,6 @@
 # DAMPINGI interactive prototype
 
-Mobile-first React prototype for the approved Phase 5 pilot: HOME-02, SRV-02, and BKG-01.
+Mobile-first React prototype for the approved HOME-02, SRV-02, and BKG-01 screens.
 
 Requires Node.js 20.19 or newer and npm.
 
