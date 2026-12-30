@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. On Windows, double-click `run.bat` after installing dependencies; keep its console window open while using the app.
+Open the local URL printed by Next.js. On Windows, double-click `run.bat` after installing dependencies; keep its console window open while using the app.
 
 ## Phone walkthrough
 
@@ -57,4 +57,4 @@ npm run build
 
 ## Stack
 
-React, Vite, Tailwind CSS v4, Motion for React, CSS-variable design tokens, locally bundled Oswald/Nunito fonts, and inline SVG icons.
+Next.js App Router, React, Tailwind CSS v4, Motion for React, CSS-variable design tokens, locally bundled Oswald/Nunito fonts, and inline SVG icons.
