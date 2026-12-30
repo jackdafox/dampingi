@@ -1,10 +1,16 @@
+export type CalendarDay = {
+  day: number
+  inMonth: boolean
+  isoDate: string
+}
+
 const sampleDates = new Set([
   '2027-01-04',
   '2027-01-06',
   '2027-01-07',
 ])
 
-export function getMonthGrid(year, monthIndex) {
+export function getMonthGrid(year: number, monthIndex: number): CalendarDay[] {
   const firstDay = new Date(Date.UTC(year, monthIndex, 1))
   const weekdayOffset = (firstDay.getUTCDay() + 6) % 7
   const daysInMonth = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate()
@@ -27,11 +33,11 @@ export function getMonthGrid(year, monthIndex) {
   })
 }
 
-export function isSampleAvailableDate(isoDate) {
+export function isSampleAvailableDate(isoDate: string): boolean {
   return sampleDates.has(isoDate)
 }
 
-export function getMonthLabel(year, monthIndex) {
+export function getMonthLabel(year: number, monthIndex: number): string {
   return new Intl.DateTimeFormat('id-ID', {
     month: 'long',
     timeZone: 'UTC',
@@ -39,7 +45,7 @@ export function getMonthLabel(year, monthIndex) {
   }).format(new Date(Date.UTC(year, monthIndex, 1)))
 }
 
-export function getFullDateLabel(isoDate) {
+export function getFullDateLabel(isoDate: string): string {
   return new Intl.DateTimeFormat('id-ID', {
     dateStyle: 'full',
     timeZone: 'UTC',

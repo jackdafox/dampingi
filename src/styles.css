@@ -159,6 +159,34 @@ button:disabled {
   justify-content: space-between;
 }
 
+.viewport-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.viewport-toggle svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  color: var(--sage);
+}
+
+.viewport-toggle:hover {
+  background: var(--surface-soft);
+}
+
 .wordmark {
   margin: 0 auto 0 0;
   font-size: 13px;
@@ -623,5 +651,89 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+}
+
+@media (min-width: 768px) {
+  .app-shell[data-preview-mode="desktop"] {
+    display: grid;
+    width: min(100%, 1280px);
+    grid-template-columns: 232px minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    margin-inline: auto;
+    border-inline: 1px solid var(--line);
+  }
+
+  .app-shell[data-preview-mode="desktop"] .demo-banner,
+  .app-shell[data-preview-mode="desktop"] .app-header {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell[data-preview-mode="desktop"] .app-header {
+    min-height: 72px;
+    padding-inline: clamp(24px, 5vw, 64px);
+  }
+
+  .app-shell[data-preview-mode="desktop"] .screen-transition {
+    grid-column: 2;
+    grid-row: 3;
+    border-left: 1px solid var(--line);
+  }
+
+  .app-shell[data-preview-mode="desktop"] .screen-content {
+    width: min(100%, 960px);
+    margin-inline: auto;
+    padding: 44px clamp(28px, 5vw, 72px);
+    gap: 28px;
+  }
+
+  .app-shell[data-preview-mode="desktop"] .screen-content:has(.greeting) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: center;
+  }
+
+  .app-shell[data-preview-mode="desktop"] .greeting {
+    grid-column: 1 / -1;
+  }
+
+  .app-shell[data-preview-mode="desktop"] .primary-action {
+    align-self: start;
+  }
+
+  .app-shell[data-preview-mode="desktop"] .bottom-nav {
+    position: sticky;
+    display: flex;
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    height: calc(100vh - 104px);
+    grid-template-columns: none;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 8px;
+    margin-top: 0;
+    padding: 24px 14px;
+    border-top: 0;
+  }
+
+  .app-shell[data-preview-mode="desktop"] .nav-item {
+    min-height: 52px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding-inline: 14px;
+    text-align: left;
+  }
+
+  .app-shell[data-preview-mode="desktop"] .calendar-card {
+    width: 100%;
+    max-width: 640px;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 767px) {
+  .viewport-toggle {
+    display: none;
   }
 }

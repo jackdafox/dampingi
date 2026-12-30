@@ -1,6 +1,6 @@
 # DAMPINGI interactive prototype
 
-Mobile-first React prototype for the approved HOME-02, SRV-02, and BKG-01 screens.
+Responsive React and TypeScript prototype for the approved HOME-02, SRV-02, and BKG-01 screens.
 
 Requires Node.js 20.19 or newer and npm.
 
@@ -28,6 +28,7 @@ Refresh the browser page to return to HOME-02 and clear the selected sample date
 
 ```bash
 npm test
+npm run typecheck
 npm run build
 ```
 

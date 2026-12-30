@@ -1,11 +1,16 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { MotionConfig, motion } from 'motion/react'
 import {
   getFullDateLabel,
   getMonthGrid,
   getMonthLabel,
   isSampleAvailableDate,
-} from './calendar-model.mjs'
+} from './calendar-model'
+
+type IconName = 'arrow' | 'calendar' | 'chevronLeft' | 'chevronRight' | 'device' | 'home' | 'list' | 'user'
+type PreviewMode = 'desktop' | 'mobile'
+type ScreenId = 'home' | 'service' | 'booking' | 'profile'
+type PreviewProps = { previewMode: PreviewMode; onTogglePreview: () => void }
 
 const months = [
   { year: 2026, monthIndex: 11 },
@@ -15,12 +20,13 @@ const months = [
 
 const weekdays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
 
-function Icon({ name, className = '' }) {
-  const paths = {
+function Icon({ name, className = '' }: { name: IconName; className?: string }) {
+  const paths: Record<IconName, ReactNode> = {
     arrow: <><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></>,
     calendar: <><rect x="3" y="4" width="18" height="17" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" /></>,
     chevronLeft: <path d="m15 18-6-6 6-6" />,
     chevronRight: <path d="m9 18 6-6-6-6" />,
+    device: <><rect x="3" y="4" width="18" height="13" rx="2" /><path d="M8 21h8M12 17v4" /></>,
     home: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-7h6v7" /></>,
     list: <><path d="M8 6h13M8 12h13M8 18h13" /><path d="M3 6h.01M3 12h.01M3 18h.01" /></>,
     user: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
@@ -42,19 +48,37 @@ function Icon({ name, className = '' }) {
   )
 }
 
-function ScreenHeader({ onBack }) {
+function ViewportToggle({ mode, onToggle }: { mode: PreviewMode; onToggle: () => void }) {
+  const nextMode = mode === 'desktop' ? 'mobile' : 'desktop'
+
+  return (
+    <button
+      aria-label={`Ubah ke tampilan ${nextMode}`}
+      aria-pressed={mode === 'mobile'}
+      className="viewport-toggle"
+      onClick={onToggle}
+      type="button"
+    >
+      <Icon name="device" />
+      <span>{mode === 'desktop' ? 'Mobile' : 'Desktop'}</span>
+    </button>
+  )
+}
+
+function ScreenHeader({ onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
   return (
     <header className="app-header">
       <button className="icon-button back-button" onClick={onBack} type="button" aria-label="Kembali ke layar sebelumnya">
         <Icon name="chevronLeft" />
       </button>
       <span className="wordmark">DAMPINGI</span>
+      <ViewportToggle mode={previewMode} onToggle={onTogglePreview} />
       <span aria-label="Profil contoh Alya" className="avatar" role="img">A</span>
     </header>
   )
 }
 
-function HomeScreen({ onOpenServices }) {
+function HomeScreen({ onOpenServices }: { onOpenServices: () => void }) {
   return (
     <main className="screen-content" id="main-content">
       <section aria-labelledby="greeting-title" className="greeting">
@@ -80,10 +104,10 @@ function HomeScreen({ onOpenServices }) {
   )
 }
 
-function ServiceScreen({ onBack }) {
+function ServiceScreen({ onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
   return (
     <>
-      <ScreenHeader onBack={onBack} />
+      <ScreenHeader onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
       <main className="screen-content" id="main-content">
         <h1>Nama layanan</h1>
         <aside aria-label="Status kelayakan online" className="eligibility-note" role="note">
@@ -110,21 +134,21 @@ function ServiceScreen({ onBack }) {
   )
 }
 
-function CalendarScreen({ onBack }) {
+function CalendarScreen({ onBack, previewMode, onTogglePreview }: PreviewProps & { onBack: () => void }) {
   const [monthPosition, setMonthPosition] = useState(1)
   const [selectedDate, setSelectedDate] = useState('')
   const { year, monthIndex } = months[monthPosition]
   const days = getMonthGrid(year, monthIndex)
   const sampleDates = days.filter((day) => day.inMonth && isSampleAvailableDate(day.isoDate))
 
-  function changeMonth(direction) {
+  function changeMonth(direction: -1 | 1) {
     setMonthPosition((position) => Math.min(months.length - 1, Math.max(0, position + direction)))
     setSelectedDate('')
   }
 
   return (
     <>
-      <ScreenHeader onBack={onBack} />
+      <ScreenHeader onBack={onBack} onTogglePreview={onTogglePreview} previewMode={previewMode} />
       <main className="screen-content calendar-content" id="main-content">
         <h1>Pilih tanggal</h1>
         <p className="booking-context"><strong>[Nama layanan] · [Nama psikolog]</strong></p>
@@ -188,8 +212,8 @@ function CalendarScreen({ onBack }) {
   )
 }
 
-function BottomNavigation({ screen, onNavigate }) {
-  const items = [
+function BottomNavigation({ screen, onNavigate }: { screen: ScreenId; onNavigate: (screen: ScreenId) => void }) {
+  const items: { id: ScreenId; icon: IconName; label: string; disabled?: boolean }[] = [
     { id: 'home', icon: 'home', label: 'Beranda' },
     { id: 'service', icon: 'list', label: 'Layanan' },
     { id: 'booking', icon: 'calendar', label: 'Jadwal' },
@@ -217,20 +241,31 @@ function BottomNavigation({ screen, onNavigate }) {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState('home')
+  const [screen, setScreen] = useState<ScreenId>('home')
+  const [previewMode, setPreviewMode] = useState<PreviewMode>('desktop')
 
-  function navigate(nextScreen) {
+  function navigate(nextScreen: ScreenId) {
     if (nextScreen === 'profile') return
     setScreen(nextScreen)
     window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
+  function togglePreview() {
+    setPreviewMode((mode) => mode === 'desktop' ? 'mobile' : 'desktop')
+  }
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="app-shell bg-canvas font-sans text-ink">
+      <div className="app-shell bg-canvas font-sans text-ink" data-preview-mode={previewMode}>
         <a className="skip-link" href="#main-content">Lewati ke konten</a>
-        <aside className="demo-banner" role="note">Contoh fiktif · bukan jadwal tersedia</aside>
-        {screen === 'home' && <header className="app-header home-header"><span className="wordmark">DAMPINGI</span><span aria-label="Profil contoh Alya" className="avatar" role="img">A</span></header>}
+        <aside aria-label="Informasi contoh" className="demo-banner">Contoh fiktif · bukan jadwal tersedia</aside>
+        {screen === 'home' && (
+          <header className="app-header home-header">
+            <span className="wordmark">DAMPINGI</span>
+            <ViewportToggle mode={previewMode} onToggle={togglePreview} />
+            <span aria-label="Profil contoh Alya" className="avatar" role="img">A</span>
+          </header>
+        )}
         <motion.div
           animate={{ opacity: 1, y: 0 }}
           className="screen-transition min-h-0 flex-1"
@@ -239,8 +274,8 @@ export default function App() {
           transition={{ duration: 0.16, ease: 'easeOut' }}
         >
           {screen === 'home' && <HomeScreen onOpenServices={() => navigate('service')} />}
-          {screen === 'service' && <ServiceScreen onBack={() => navigate('home')} />}
-          {screen === 'booking' && <CalendarScreen onBack={() => navigate('service')} />}
+          {screen === 'service' && <ServiceScreen onBack={() => navigate('home')} onTogglePreview={togglePreview} previewMode={previewMode} />}
+          {screen === 'booking' && <CalendarScreen onBack={() => navigate('service')} onTogglePreview={togglePreview} previewMode={previewMode} />}
         </motion.div>
         <BottomNavigation onNavigate={navigate} screen={screen} />
       </div>
