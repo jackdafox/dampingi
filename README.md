@@ -2,7 +2,7 @@
 
 Responsive React and TypeScript prototype for HOME-02, SRV-02, BKG-01, and PRF-01.
 
-Requires Node.js 20.19 or newer and npm.
+Requires Node.js 22.18 or newer on the 22.x line, or Node.js 24 or newer, and npm.
 
 ## Install and run locally
 
@@ -43,6 +43,7 @@ The current Supabase demo database contains three fictional parent placeholders,
 ## Checks
 
 ```bash
+npm run lint
 npm test
 npm run typecheck
 npm run build
