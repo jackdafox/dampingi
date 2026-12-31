@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { MotionConfig, motion } from 'motion/react'
-import { demoParentProfile } from './demo-data'
 import { demoServices, filterDemoServices } from './service-catalog'
-import { parseDemoProfile } from './profile-validation'
+import { parseDemoProfile, type DemoProfile } from './profile-validation'
+import { useDemoProfile, type ProfileConnection } from './use-demo-profile'
 import {
   getFullDateLabel,
   getMonthGrid,
@@ -15,8 +15,6 @@ import {
 type IconName = 'arrow' | 'calendar' | 'chevronLeft' | 'chevronRight' | 'device' | 'home' | 'list' | 'search' | 'user'
 type PreviewMode = 'desktop' | 'mobile'
 type ScreenId = 'home' | 'service' | 'booking' | 'profile'
-type ParentProfile = { displayName: string; email: string }
-type ProfileConnection = 'loading' | 'connected' | 'unavailable'
 type PreviewProps = { avatarInitial: string; previewMode: PreviewMode; onTogglePreview: () => void }
 
 const months = [
@@ -250,8 +248,8 @@ function ProfileScreen({
   profile,
 }: PreviewProps & {
   onBack: () => void
-  onSave: (profile: ParentProfile) => Promise<ParentProfile>
-  profile: ParentProfile
+  onSave: (profile: DemoProfile) => Promise<DemoProfile>
+  profile: DemoProfile
   profileConnection: ProfileConnection
 }) {
   const [isEditing, setIsEditing] = useState(false)
@@ -367,65 +365,12 @@ function BottomNavigation({ screen, onNavigate }: { screen: ScreenId; onNavigate
 export default function App() {
   const [screen, setScreen] = useState<ScreenId>('home')
   const [previewMode, setPreviewMode] = useState<PreviewMode>('desktop')
-  const [profile, setProfile] = useState<ParentProfile>(() => ({
-    displayName: demoParentProfile.displayName.replace(' (contoh fiktif)', ''),
-    email: demoParentProfile.email,
-  }))
-  const [profileConnection, setProfileConnection] = useState<ProfileConnection>('loading')
+  const { profile, profileConnection, saveProfile } = useDemoProfile()
   const avatarInitial = profile.displayName.trim().charAt(0).toUpperCase() || 'A'
-
-  useEffect(() => {
-    const controller = new AbortController()
-
-    async function loadProfile() {
-      try {
-        const response = await fetch('/api/profile', { cache: 'no-store', signal: controller.signal })
-        const payload: unknown = await response.json()
-        if (!response.ok || typeof payload !== 'object' || payload === null) throw new Error('Profile request failed')
-        const loadedProfile = parseDemoProfile((payload as { profile?: unknown }).profile)
-        if (!loadedProfile) throw new Error('Profile response invalid')
-        setProfile(loadedProfile)
-        setProfileConnection('connected')
-      } catch {
-        if (!controller.signal.aborted) setProfileConnection('unavailable')
-      }
-    }
-
-    void loadProfile()
-    return () => controller.abort()
-  }, [])
 
   function navigate(nextScreen: ScreenId) {
     setScreen(nextScreen)
     window.scrollTo({ top: 0, behavior: 'auto' })
-  }
-
-  async function saveProfile(nextProfile: ParentProfile): Promise<ParentProfile> {
-    const validatedProfile = parseDemoProfile(nextProfile)
-    if (!validatedProfile) throw new Error('Gunakan nama dan email fiktif berakhiran @example.test.')
-
-    let response: Response
-    try {
-      response = await fetch('/api/profile', {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(validatedProfile),
-        cache: 'no-store',
-      })
-    } catch {
-      throw new Error('Tidak dapat terhubung ke Supabase. Coba lagi.')
-    }
-
-    const payload: unknown = await response.json().catch(() => null)
-    if (!response.ok || typeof payload !== 'object' || payload === null) {
-      if (response.status === 409) throw new Error('Email demo ini sudah digunakan.')
-      throw new Error('Gagal menyimpan ke Supabase. Coba lagi.')
-    }
-    const savedProfile = parseDemoProfile((payload as { profile?: unknown }).profile)
-    if (!savedProfile) throw new Error('Respons Supabase tidak valid. Coba lagi.')
-    setProfile(savedProfile)
-    setProfileConnection('connected')
-    return savedProfile
   }
 
   function togglePreview() {
