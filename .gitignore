@@ -29,6 +29,9 @@ Thumbs.db
 private/
 raw-client-correspondence/
 
+# Local design-tool state
+.impeccable/
+
 # Serena local overrides and logs
 .serena/project.local.yml
 .serena/logs/
