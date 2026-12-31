@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import '../src/styles.css'
+import '../src/tailwind.css'
 
 export const metadata: Metadata = {
   title: 'Prototipe DAMPINGI',

@@ -1,5 +1,5 @@
-import App from '../src/App'
+import AppShell from '../src/AppShell'
 
 export default function HomePage() {
-  return <App />
+  return <AppShell />
 }
