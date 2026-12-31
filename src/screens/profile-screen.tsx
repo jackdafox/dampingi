@@ -5,30 +5,34 @@ import { AppHeader } from '../components/app-header'
 import { Icon } from '../components/icon'
 import type { PreviewProps } from '../components/types'
 import { parseDemoProfile, type DemoProfile } from '../profile-validation'
-import type { ProfileConnection } from '../use-demo-profile'
+import type { ProfileConnection, ProfileSaveStatus } from '../use-demo-profile'
 
 type ProfileScreenProps = PreviewProps & {
   onBack: () => void
   onSave: (profile: DemoProfile) => Promise<DemoProfile>
+  clearSaveStatus: () => void
   profile: DemoProfile
   profileConnection: ProfileConnection
+  saveStatus: ProfileSaveStatus
 }
 
-export function ProfileScreen({ avatarInitial, onBack, onSave, onTogglePreview, previewMode, profileConnection, profile }: ProfileScreenProps) {
+export function ProfileScreen({ avatarInitial, clearSaveStatus, onBack, onSave, onTogglePreview, previewMode, profileConnection, profile, saveStatus }: ProfileScreenProps) {
   const [isEditing, setIsEditing] = useState(false)
-  const [isSaving, setIsSaving] = useState(false)
   const [draft, setDraft] = useState(profile)
-  const [status, setStatus] = useState('')
+  const [validationMessage, setValidationMessage] = useState('')
+  const isSaving = saveStatus.state === 'saving'
 
   function startEditing() {
     setDraft(profile)
-    setStatus('')
+    setValidationMessage('')
+    clearSaveStatus()
     setIsEditing(true)
   }
 
   function cancelEditing() {
     setDraft(profile)
-    setStatus('')
+    setValidationMessage('')
+    clearSaveStatus()
     setIsEditing(false)
   }
 
@@ -37,21 +41,17 @@ export function ProfileScreen({ avatarInitial, onBack, onSave, onTogglePreview, 
     const nextProfile = { displayName: draft.displayName.trim(), email: draft.email.trim() }
 
     if (!parseDemoProfile(nextProfile)) {
-      setStatus('Gunakan nama dan email fiktif yang berakhiran @example.test.')
+      setValidationMessage('Gunakan nama dan email fiktif yang berakhiran @example.test.')
       return
     }
 
-    setIsSaving(true)
-    setStatus('Menyimpan ke Supabase…')
+    setValidationMessage('')
     try {
       const savedProfile = await onSave(nextProfile)
       setDraft(savedProfile)
-      setStatus('Perubahan tersimpan di Supabase.')
       setIsEditing(false)
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : 'Gagal menyimpan ke Supabase. Coba lagi.')
-    } finally {
-      setIsSaving(false)
+    } catch {
+      // Save outcome stays in the profile workflow.
     }
   }
 
@@ -91,7 +91,7 @@ export function ProfileScreen({ avatarInitial, onBack, onSave, onTogglePreview, 
 
         <p className="m-0 text-[13px] text-muted">Profil contoh bersama. Gunakan data fiktif; hanya email @example.test diterima.</p>
         <p aria-live="polite" className={`m-0 min-h-[22px] text-[13px] font-extrabold ${profileConnection === 'unavailable' ? 'text-[#93352F]' : 'text-sage-deep'}`} role="status">
-          {status || (profileConnection === 'loading' ? 'Memuat profil demo dari Supabase…' : profileConnection === 'unavailable' ? 'Supabase tidak tersedia. Profil belum dapat dimuat.' : '')}
+          {validationMessage || saveStatus.message || (profileConnection === 'loading' ? 'Memuat profil demo dari Supabase…' : profileConnection === 'unavailable' ? 'Supabase tidak tersedia. Profil belum dapat dimuat.' : '')}
         </p>
       </main>
     </>

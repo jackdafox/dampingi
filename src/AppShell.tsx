@@ -14,7 +14,7 @@ import { useDemoProfile } from './use-demo-profile'
 export default function AppShell() {
   const [screen, setScreen] = useState<ScreenId>('home')
   const [previewMode, setPreviewMode] = useState<PreviewMode>('desktop')
-  const { profile, profileConnection, saveProfile } = useDemoProfile()
+  const { profile, profileConnection, saveProfile, saveStatus, clearSaveStatus } = useDemoProfile()
   const avatarInitial = profile.displayName.trim().charAt(0).toUpperCase() || 'A'
 
   function navigate(nextScreen: ScreenId) {
@@ -47,7 +47,7 @@ export default function AppShell() {
           {screen === 'home' && <HomeScreen displayName={profile.displayName} onOpenServices={() => navigate('service')} previewMode={previewMode} />}
           {screen === 'service' && <ServiceScreen avatarInitial={avatarInitial} onBack={() => navigate('home')} onTogglePreview={togglePreview} previewMode={previewMode} />}
           {screen === 'booking' && <CalendarScreen avatarInitial={avatarInitial} onBack={() => navigate('service')} onTogglePreview={togglePreview} previewMode={previewMode} />}
-          {screen === 'profile' && <ProfileScreen avatarInitial={avatarInitial} onBack={() => navigate('home')} onSave={saveProfile} onTogglePreview={togglePreview} previewMode={previewMode} profile={profile} profileConnection={profileConnection} />}
+          {screen === 'profile' && <ProfileScreen avatarInitial={avatarInitial} clearSaveStatus={clearSaveStatus} onBack={() => navigate('home')} onSave={saveProfile} onTogglePreview={togglePreview} previewMode={previewMode} profile={profile} profileConnection={profileConnection} saveStatus={saveStatus} />}
         </motion.div>
         <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[calc(78px+max(8px,env(safe-area-inset-bottom))+28px)] bg-linear-to-b from-transparent to-canvas ${mobileFadeVisibility} max-[767px]:block`} />
         <div className={`${previewMode === 'desktop' ? 'min-[768px]:col-start-1 min-[768px]:row-start-3' : ''}`}>
