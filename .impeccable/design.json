@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T00:00:00+08:00",
+  "title": "Design System: DAMPINGI",
+  "extensions": {
+    "shadows": [],
+    "motion": [
+      { "name": "ease-interaction", "value": "160ms ease", "purpose": "Short color and position feedback on interactive controls." },
+      { "name": "reduced-motion", "value": "0.01ms", "purpose": "Reduce transitions and animations when the user requests reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "narrow", "value": "360px", "purpose": "Compact spacing adjustment." },
+      { "name": "desktop", "value": "768px", "purpose": "Desktop shell and preview layout." }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-width action with source-supported hover, focus, and disabled states.",
+      "html": "<button class=\"ds-button-primary\">Pilih waktu</button>",
+      "css": ".ds-button-primary { min-height: 54px; width: 100%; padding: 12px 16px; border: 0; border-radius: 15px; background: #587668; color: #fff; font: 800 15px/1.4 Nunito, sans-serif; } .ds-button-primary:hover:not(:disabled) { background: #365B4D; } .ds-button-primary:focus-visible { outline: 3px solid #315E59; outline-offset: 3px; } .ds-button-primary:disabled { background: #DDE5DE; color: #56635D; }"
+    },
+    {
+      "name": "Text input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Ivory field with a fine border and visible keyboard focus.",
+      "html": "<label class=\"ds-field\"><span>Nama</span><input value=\"Nama contoh\"></label>",
+      "css": ".ds-field { display: grid; gap: 7px; color: #56635D; font: 800 12px/1.4 Nunito, sans-serif; } .ds-field input { min-height: 50px; width: 100%; padding: 10px 13px; border: 1px solid #D8E1D9; border-radius: 12px; background: #FFFDFA; color: #27342E; font: 500 16px/1.5 Nunito, sans-serif; } .ds-field input:focus-visible { outline: 3px solid #315E59; outline-offset: 2px; }"
+    },
+    {
+      "name": "Appointment panel",
+      "kind": "card",
+      "refersTo": "appointment-card",
+      "description": "Tonal sage surface for the next appointment summary.",
+      "html": "<section class=\"ds-appointment\"><strong>Agenda berikutnya</strong><p>Konsultasi orang tua</p></section>",
+      "css": ".ds-appointment { padding: 23px 22px 20px; border: 1px solid #D1DED4; border-radius: 24px; background: #DDE9E1; color: #27342E; } .ds-appointment strong { font: 700 13px/1.4 Nunito, sans-serif; } .ds-appointment p { margin: 10px 0 0; font: 600 25px/1.22 Oswald, sans-serif; }"
+    },
+    {
+      "name": "Calendar day",
+      "kind": "button",
+      "refersTo": "calendar-day",
+      "description": "Equal-width date control with sample, selected, and disabled states.",
+      "html": "<button class=\"ds-calendar-day\" aria-pressed=\"false\">6</button>",
+      "css": ".ds-calendar-day { min-height: 42px; width: 100%; border: 0; border-radius: 14px; background: transparent; color: #27342E; font: 500 14px/1.2 Nunito, sans-serif; } .ds-calendar-day.has-sample { background: #EEF3EF; color: #365B4D; } .ds-calendar-day.has-sample:hover { background: #DDE9E1; } .ds-calendar-day:focus-visible { outline: 3px solid #315E59; outline-offset: 2px; } .ds-calendar-day.is-selected { background: #587668; color: #fff; } .ds-calendar-day:disabled { color: #7C8780; }"
+    },
+    {
+      "name": "Availability note",
+      "kind": "card",
+      "refersTo": "availability-note",
+      "description": "Supporting notice that preserves unconfirmed-service context.",
+      "html": "<aside class=\"ds-note\"><strong>Informasi psikolog</strong><p>Profil dan ketersediaan belum dikonfirmasi.</p></aside>",
+      "css": ".ds-note { padding: 17px; border-radius: 18px; background: #E7EFE9; color: #27342E; } .ds-note strong { font: 600 18px/1.3 Oswald, sans-serif; } .ds-note p { margin: 4px 0 0; color: #56635D; font: 500 14px/1.5 Nunito, sans-serif; }"
+    },
+    {
+      "name": "Navigation item",
+      "kind": "nav",
+      "refersTo": "nav-active",
+      "description": "Labeled item with a pale sage selected state.",
+      "html": "<button class=\"ds-nav-item\" aria-current=\"page\">Beranda</button>",
+      "css": ".ds-nav-item { min-height: 64px; padding: 8px; border: 0; border-radius: 19px; background: transparent; color: #56635D; font: 800 10px/1.2 Nunito, sans-serif; } .ds-nav-item:focus-visible { outline: 3px solid #315E59; outline-offset: 2px; } .ds-nav-item.is-active { background: #E7EFE9; color: #365B4D; }"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "profile-secondary",
+      "description": "Outlined secondary action for profile forms.",
+      "html": "<button class=\"ds-button-secondary\">Batal</button>",
+      "css": ".ds-button-secondary { min-height: 54px; padding: 11px 14px; border: 1px solid #D8E1D9; border-radius: 15px; background: #FFFDFA; color: #27342E; font: 800 15px/1.4 Nunito, sans-serif; } .ds-button-secondary:focus-visible { outline: 3px solid #315E59; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Pendampingan yang Hangat",
+    "overview": "The interface should feel like steady support for a parent: gentle, grounded, and reassuring without making the child the visual center of an adult-facing task. Warm ivory and quiet sage surfaces keep attention on the next useful action. Oswald headings bring clear structure; Nunito keeps interface copy approachable and readable.\n\nBuild depth with tonal contrast, fine borders, and softly rounded forms rather than prominent shadows. Keep the interface composed and legible; the visual language supports the booking task instead of competing with it. No specific visual anti-reference is established.",
+    "keyCharacteristics": [
+      "Gentle, grounded, and reassuring.",
+      "Parent-facing and task-focused.",
+      "Soft sage and ivory, with restrained peach accents.",
+      "Quietly layered; no prominent shadows."
+    ],
+    "rules": [
+      { "name": "The Sage Action Rule", "body": "Reserve solid sage for the action or selected state that needs attention; use pale sage for supporting surfaces.", "section": "colors" }
+    ],
+    "dos": [
+      "Do use Oswald 600 for headings and Nunito 500–800 for interface text.",
+      "Do use #587668 for primary actions and #365B4D for stronger supporting emphasis.",
+      "Do preserve the 3px #315E59 focus outline and 2px offset.",
+      "Do keep the mobile shell at 390px maximum and retain the 768px desktop-preview breakpoint.",
+      "Do preserve visible fictional-data and unconfirmed-service notices in the interface."
+    ],
+    "donts": [
+      "Don't add prominent shadows; the current system builds depth through tonal layering and fine borders.",
+      "Don't use solid sage on every surface; reserve it for primary and selected states.",
+      "Don't remove the labeled bottom-navigation items or collapse their accessible names.",
+      "Don't style fictional services, dates, or professional details as confirmed real offerings."
+    ]
+  }
+}

@@ -381,7 +381,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="app-shell" data-preview-mode={previewMode} data-screen={screen}>
         <a className="skip-link" href="#main-content">Lewati ke konten</a>
-        <aside aria-label="Informasi contoh" className="demo-banner"><span>Ruang demo</span><span>Contoh fiktif · bukan jadwal tersedia</span></aside>
+        <div className="demo-banner"><span>Ruang demo</span><span>Contoh fiktif · bukan jadwal tersedia</span></div>
         {screen === 'home' ? (
           <AppHeader avatarInitial={avatarInitial} onTogglePreview={togglePreview} previewMode={previewMode} />
         ) : null}

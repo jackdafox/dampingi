@@ -1,46 +1,104 @@
 # DAMPINGI project rules
 
-Use the DAMPINGI playbook at `C:\Users\serve\Downloads\DAMPINGI.md` for product, privacy, and quality constraints. This file sets the active project workflow; archived planning documents are historical reference only.
 
-## Workflow
+Use `C:\Users\serve\Downloads\DAMPINGI.md` as the active playbook for product,
+privacy, and quality constraints. Archived planning documents are historical
+reference only.
 
-- Work only in this repository. Preserve existing work; never push unrelated changes.
-- Commit or push only when the user explicitly requests that action. Never force-push or bypass hooks.
-- Use the designated DAMPINGI remote and branch. Never guess a remote, replace one, or publish publicly by default. If no remote exists, request the repository URL. Verify remote branch hash equals local `HEAD` after each push.
-- Before an explicitly requested commit, inspect status and diff, stage only intended files, run applicable checks, run `git diff --cached --check`, and inspect staged content for secrets/private data. Push only when explicitly requested; then verify remote hash/status.
-- If push fails, retain the local commit and report the exact blocker. Pause further major changes when input is needed.
-- Do not commit secrets, local environment files, dependencies, build output, raw client correspondence, or private reference captures.
+Use `DAMPINGI_ROADMAP.md` as a planning reference only. Implement roadmap items
+only when the user explicitly selects them; the roadmap does not override these
+rules or authorize broader scope.
 
-## Product and privacy boundaries
+## Scope and workflow
 
-- Build a high-fidelity, mobile-first parent experience with Bahasa Indonesia UI and English technical documentation.
-- Use fictional families and clearly labeled placeholders for prices, schedules, professional details, and sample reports. Never invent credentials, testimonials, or clinical findings.
-- Simulate authentication, payment, meeting access, and report delivery locally. Do not use patient data, real payment processing, clinical scoring, assessment instruments, or live meeting links.
-- Prototype booking only. Keep dashboards, production backend, integrations, memberships, child-profile management, community features, and other roadmap items out of MVP unless approved.
-- Preserve payment-before-intake in the initial concept. Propose a minimal eligibility check before payment for restricted services and record it for review.
-- Distinguish client requirements, design proposals, assumptions, open questions, and approved decisions in project documents. Keep original correspondence private.
+- Work only in this repository and preserve existing work.
+- Follow the user's feature queue. Implement only the task explicitly selected
+  or described; do not infer work from archived plans or roadmaps.
+- Do not create workflow stages, add screens, expand scope, or request extra
+  approvals unless the user asks.
+- Ask for clarification only when a request is materially ambiguous or
+  conflicts with product, privacy, or safety constraints. State low-risk
+  assumptions and proceed.
+- Read only files relevant to the task. Exclude `archive/` from searches unless
+  historical context is needed. Consult `PROJECT_STATUS.md` when useful.
+- Reuse existing components and conventions. Stop when the requested task is
+  complete.
 
-## Future UI implementation preferences
+## Product and privacy
 
-- For future interactive UI, use React with Tailwind CSS. Centralize design tokens in CSS variables and define light and dark theme values.
-- Use Radix UI for accessible interactive primitives, the current Framer Motion/Motion for React package for purposeful transitions, and a consistent SVG icon set. Verify the current package name and import path with official docs before each implementation.
-- Default visual treatment: neutral palette, minimal borders and shadows, consistent spacing and typography, generous whitespace, subtle hover/transitions, and progressive disclosure for secondary actions.
-- Treat these as standing implementation preferences, not permission to add unrequested features or dependencies. Check current versions and official documentation before implementation. Follow the existing approved visual direction unless the user changes it.
-- Keep the current static HTML/CSS wireframe dependency-free; do not retrofit React or the future component stack into it.
+- Build a high-fidelity, mobile-first parent experience with Bahasa Indonesia UI
+  and English technical documentation.
+- Use fictional families and clearly labeled placeholders for prices, schedules,
+  professional details, and sample reports. Never invent credentials,
+  testimonials, or clinical findings.
+- Simulate authentication, payment, meeting access, and report delivery locally.
+  Do not use patient data, real payment processing, clinical scoring, assessment
+  instruments, or live meeting links.
+- The MVP supports prototype booking only. Keep dashboards, production backend,
+  integrations, memberships, child-profile management, community features, and
+  other roadmap items out of scope unless approved.
+- Preserve payment-before-intake in the initial concept. Propose a minimal
+  eligibility check before payment for restricted services and record it for
+  review.
+- Distinguish client requirements, design proposals, assumptions, open questions,
+  and approved decisions in project documents.
+- Keep original client correspondence and raw reference captures private. Do not
+  commit them, secrets, local environment files, dependencies, or build output.
 
-## Manual work control
+## Git
 
-- Follow the user's feature queue and execute only the task the user explicitly selects or describes. Do not infer a next item from archived plans or roadmaps.
-- Do not create workflow stages, add screens, expand scope, or request extra approvals unless the user asks.
-- Ask for clarification only when the current request is materially ambiguous or conflicts with product, privacy, or safety constraints. State low-risk assumptions and proceed.
-- Keep `PROJECT_STATUS.md` focused on active scope, current behavior, open questions, and verification; do not maintain workflow gates.
-- Record durable product decisions and rationale in `archive/07-review/decision-log.md`. Keep historical planning documents unchanged unless the user asks to revise them.
+- Commit or push only when the user explicitly requests that action. Never
+  force-push, bypass hooks, or include unrelated changes.
+- Use the designated DAMPINGI remote and branch. Never guess or replace a remote
+  or publish publicly by default. If no remote exists, request the repository URL.
+- Before an explicitly requested commit:
+  1. Inspect status and diff, then stage only intended files.
+  2. Run applicable checks and `git diff --cached --check`.
+  3. Inspect staged content for secrets and private data.
+- After an explicitly requested push, verify that the remote branch hash equals
+  local `HEAD` and check status.
+- If a push fails, retain the local commit and report the exact blocker. Pause
+  further major changes when input is needed.
 
-## Safety and quality
+## UI implementation
 
-- Use public sources or authorized test accounts for research. Keep raw screenshots private; record sources, dates, observations, friction, and implications.
-- For code, follow existing conventions and run applicable lint, type, test, and build checks plus rendered visual checks for UI changes.
-- Never claim a check or push succeeded without tool evidence. Identify untested paths and limitations.
+- For future interactive UI, use React with Tailwind CSS. Centralize design
+  tokens in CSS variables and define light and dark theme values.
+- Use Radix UI for accessible interactive primitives, Motion for React for
+  purposeful transitions, and a consistent SVG icon set. Before implementation,
+  verify current package versions, the Motion package name and import path, and
+  relevant official documentation.
+- Default visual treatment: neutral palette, minimal borders and shadows,
+  consistent spacing and typography, generous whitespace, subtle hover effects
+  and transitions, and progressive disclosure for secondary actions.
+- These are standing preferences, not permission to add unrequested features or
+  dependencies. Follow the approved visual direction unless the user changes it.
+- Keep the existing static HTML/CSS wireframe dependency-free; do not retrofit
+  React or the future component stack into it.
+
+## Documentation, research, and verification
+
+- Keep `PROJECT_STATUS.md` focused on active scope, current behavior, open
+  questions, and verification; do not maintain workflow gates.
+- Record durable product decisions and their rationale in
+  `archive/07-review/decision-log.md`. Otherwise, leave historical planning
+  documents unchanged unless asked. Avoid unnecessary documentation updates.
+- For research, use public sources or authorized test accounts. Record sources,
+  dates, observations, friction, and implications; keep raw screenshots private.
+- Run verification proportional to the change. For code, run applicable lint,
+  type, test, and build checks; for UI changes, also perform rendered visual
+  checks.
+- Never claim a check or push succeeded without tool evidence. Report untested
+  paths and limitations.
+
+## Repository navigation
+
+- `app/` — Next.js routes and API endpoints.
+- `src/` — UI, application logic, and styles.
+- `db/` — Database schema and connection.
+- `drizzle/` — Database migrations.
+- `tests/` — Automated tests.
+- `archive/` — Historical documentation and prototypes.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
