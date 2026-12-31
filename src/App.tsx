@@ -139,18 +139,30 @@ function ServiceScreen({ avatarInitial, onBack, previewMode, onTogglePreview }: 
         <section aria-labelledby="service-category-title" className="service-list-section">
           <div className="section-heading-row">
             <h2 id="service-category-title">Kategori layanan</h2>
-            <span className="count-label">{services.length} contoh</span>
+            <span aria-atomic="true" aria-live="polite" className="count-label">{services.length} contoh</span>
           </div>
-          <div aria-live="polite" className="service-list">
+          <div className="service-list">
             {services.map((service, index) => (
-              <article className="service-row" key={service.title}>
-                <span aria-hidden="true" className="service-index">0{index + 1}</span>
-                <div className="service-row-copy">
-                  <h3>{service.title}</h3>
-                  <p>{service.description}</p>
+              <details className="service-row" key={service.title}>
+                <summary className="service-row-summary">
+                  <span aria-hidden="true" className="service-index">0{index + 1}</span>
+                  <span className="service-row-copy">
+                    <span className="service-row-title">{service.title}</span>
+                    <span className="service-row-prompt">Lihat tujuan contoh</span>
+                  </span>
+                  <span aria-hidden="true" className="service-row-mark" />
+                </summary>
+                <div className="service-details">
+                  <div>
+                    <h3>Untuk siapa</h3>
+                    <p>{service.audience}</p>
+                  </div>
+                  <div>
+                    <h3>Tujuan contoh</h3>
+                    <p>{service.purpose}</p>
+                  </div>
                 </div>
-                <span aria-hidden="true" className="service-row-mark" />
-              </article>
+              </details>
             ))}
             {services.length === 0 && <p className="service-empty">Layanan contoh tidak ditemukan.</p>}
           </div>
