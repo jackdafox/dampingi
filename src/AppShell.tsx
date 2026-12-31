@@ -40,7 +40,7 @@ export default function AppShell() {
         <a className="fixed top-2 left-2 z-10 -translate-y-[160%] rounded-lg bg-ink px-[14px] py-[10px] text-white focus:translate-y-0 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-focus" href="#main-content">Lewati ke konten</a>
         <div className="flex min-h-[34px] items-center justify-between gap-2 bg-surface-soft px-5 py-[5px] text-[11px] font-bold tracking-[.015em] text-ink max-[360px]:px-[14px] max-[360px]:text-[10px] min-[768px]:col-span-full">
           <span className="font-extrabold uppercase tracking-[.06em] text-sage-deep">Ruang demo</span>
-          <span>Contoh fiktif · bukan jadwal tersedia</span>
+          <span className="min-w-0 text-right leading-tight">Contoh fiktif · bukan jadwal tersedia</span>
         </div>
         {screen === 'home' && <div className="min-[768px]:col-span-full"><AppHeader avatarInitial={avatarInitial} onTogglePreview={togglePreview} previewMode={previewMode} /></div>}
         <motion.div animate={{ opacity: 1, y: 0 }} className={`flex min-h-0 flex-1 flex-col max-[767px]:overflow-y-auto max-[767px]:pb-[calc(78px+max(8px,env(safe-area-inset-bottom))+28px)] ${mobilePreviewScroll} ${previewMode === 'desktop' ? 'min-[768px]:col-start-2 min-[768px]:row-start-3 min-[768px]:border-l min-[768px]:border-line' : ''}`} initial={{ opacity: 0, y: 4 }} key={screen} transition={{ duration: 0.16, ease: 'easeOut' }}>

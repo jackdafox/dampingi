@@ -20,6 +20,15 @@ export function HomeScreen({ displayName, onOpenServices, previewMode }: HomeScr
         <p className="m-0 max-w-[42ch] text-[15px] leading-[1.55] text-muted">Lihat agenda contoh dan lanjutkan dari sini.</p>
       </section>
 
+      <section aria-labelledby="demo-guide-title" className="rounded-2xl border border-line bg-surface px-4 py-[15px]">
+        <h2 id="demo-guide-title" className="m-0 font-heading text-[20px] leading-tight text-ink">Cara memakai demo</h2>
+        <ol className="mt-[10px] mb-0 grid gap-[7px] pl-5 text-[13px] leading-[1.45] text-muted marker:font-extrabold marker:text-sage-deep">
+          <li>Mulai dari Layanan untuk melihat contoh pilihan.</li>
+          <li>Jadwal hanya menampilkan tanggal contoh; memilih tanggal tidak membuat pemesanan.</li>
+          <li>Profil berisi data orang tua fiktif. Pembayaran dan konsultasi belum tersedia.</li>
+        </ol>
+      </section>
+
       <section aria-labelledby="appointment-title" className="relative overflow-hidden rounded-3xl border border-[#D1DED4] bg-surface-sage px-[22px] pt-[23px] pb-5 after:pointer-events-none after:absolute after:-top-[34px] after:-right-[27px] after:h-[118px] after:w-[118px] after:rounded-full after:border after:border-[rgb(88_118_104_/_18%)] after:content-[''] max-[360px]:px-[18px]">
         <div className="flex items-center justify-between gap-3">
           <p className="m-0 text-[13px] font-bold text-muted">Agenda berikutnya</p>
