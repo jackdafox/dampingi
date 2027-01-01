@@ -31,14 +31,14 @@ Drizzle schema and migration tooling use Supabase Postgres. The local-developmen
 
 To prepare a database connection, copy `.env.example` to `.env` and set `DATABASE_URL` to the Supabase **Transaction pooler** URI from the project's Connect panel. Keep `.env` private. The server-only client disables prepared statements for transaction-pooler compatibility.
 
-Generate and check a migration without connecting to Supabase:
+Generate and check a migration without connecting to Supabase. Apply generated migrations with `npm run db:migrate`:
 
 ```bash
 npm run db:generate
 npm run db:check
 ```
 
-The current Supabase demo database contains three fictional parent placeholders, two psychologist placeholders, and seven fictional booking-date samples from `src/demo-data.ts`. Only the shared demo parent profile is connected to the app, and only in local development. Do not use these values as real client records or availability.
+Run `npm run db:migrate` before `npm run db:seed:psychologist` to store ten clearly labeled fictional psychologist profiles. Their credential field says credentials are unverified and not real; it makes no qualification claims. The repeatable seed updates only matching demo names or exact legacy placeholders. The app does not yet display psychologist records. Only the shared demo parent profile is connected to the app, and only in local development. Do not use demo values as real client records or availability.
 
 ## Checks
 

@@ -21,14 +21,33 @@ test('demo parent profile is clearly fictional and uses a reserved test address'
   )
 })
 
-test('demo psychologist profile uses placeholders instead of invented credentials', () => {
-  assert.equal(demoPsychologistProfile.displayName, '[Nama psikolog]')
-  assert.equal(demoPsychologistProfile.specialty, '[Spesialisasi menunggu konfirmasi]')
+test('demo psychologist profiles use distinct fictional names and credential placeholders', () => {
+  assert.equal(demoPsychologistProfile.displayName, 'Dara Maheswari (contoh fiktif)')
+  assert.equal(
+    demoPsychologistProfile.specialty,
+    'Contoh demo fiktif; bukan spesialisasi terverifikasi',
+  )
+  assert.equal(
+    demoPsychologistProfile.credentialNote,
+    'Belum diverifikasi; bukan kredensial nyata.',
+  )
   assert.equal(demoPsychologistProfile.photoPlaceholder, '[Foto menunggu persetujuan]')
   assert.equal(demoPsychologistProfile.isPlaceholder, true)
-  assert.equal('credentials' in demoPsychologistProfile, false)
-  assert.equal(demoPsychologistProfiles.length, 2)
+  const demoPsychologistNames = demoPsychologistProfiles.map(({ displayName }) => displayName)
+  assert.equal(demoPsychologistNames.length, 10)
+  assert.equal(new Set(demoPsychologistNames).size, 10)
+  assert.equal(demoPsychologistNames.every((name) => name.includes('(contoh fiktif)')), true)
+  assert.deepEqual(demoPsychologistNames.slice(0, 2), [
+    'Dara Maheswari (contoh fiktif)',
+    'Raka Pradana (contoh fiktif)',
+  ])
   assert.equal(demoPsychologistProfiles.every(({ isPlaceholder }) => isPlaceholder), true)
+  assert.equal(
+    demoPsychologistProfiles.every(
+      ({ credentialNote }) => credentialNote === 'Belum diverifikasi; bukan kredensial nyata.',
+    ),
+    true,
+  )
   assert.equal(demoPsychologistProfiles.every((profile) => !('credentials' in profile)), true)
 })
 
