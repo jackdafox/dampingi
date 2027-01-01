@@ -14,7 +14,9 @@
     "test": "tsx --test",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "db:check": "drizzle-kit check"
+    "db:check": "drizzle-kit check",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed:psychologist": "tsx db/seed-psychologist.ts"
   },
   "dependencies": {
     "dotenv": "^18.0.10",

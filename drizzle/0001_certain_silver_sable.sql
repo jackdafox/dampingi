@@ -1,0 +1,1 @@
+ALTER TABLE "psychologist_profiles" ADD COLUMN "credential_note" text DEFAULT 'Belum diverifikasi; bukan kredensial nyata.' NOT NULL;

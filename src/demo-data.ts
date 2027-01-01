@@ -18,24 +18,35 @@ export const demoParentProfiles = [
   },
 ] as const
 
-export const demoPsychologistProfile = {
-  displayName: '[Nama psikolog]',
-  specialty: '[Spesialisasi menunggu konfirmasi]',
-  photoPlaceholder: '[Foto menunggu persetujuan]',
-  languages: ['Bahasa Indonesia'],
-  isPlaceholder: true,
-} as const
-
-export const demoPsychologistProfiles = [
-  demoPsychologistProfile,
-  {
-    displayName: '[Nama psikolog contoh 2]',
-    specialty: '[Spesialisasi menunggu konfirmasi]',
+function createDemoPsychologistProfile(displayName: string) {
+  return {
+    displayName,
+    specialty: 'Contoh demo fiktif; bukan spesialisasi terverifikasi',
+    credentialNote: 'Belum diverifikasi; bukan kredensial nyata.',
     photoPlaceholder: '[Foto menunggu persetujuan]',
     languages: ['Bahasa Indonesia'],
     isPlaceholder: true,
-  },
-] as const
+  } as const
+}
+
+export const demoPsychologistProfile = createDemoPsychologistProfile(
+  'Dara Maheswari (contoh fiktif)',
+)
+
+export const demoPsychologistProfiles = [
+  demoPsychologistProfile,
+  ...[
+    'Raka Pradana (contoh fiktif)',
+    'Sinta Wirawan (contoh fiktif)',
+    'Bayu Santoso (contoh fiktif)',
+    'Laras Puspita (contoh fiktif)',
+    'Aditya Kusuma (contoh fiktif)',
+    'Maya Andini (contoh fiktif)',
+    'Fajar Nugroho (contoh fiktif)',
+    'Anisa Putri (contoh fiktif)',
+    'Dewi Kartika (contoh fiktif)',
+  ].map(createDemoPsychologistProfile),
+]
 
 export const demoBookingDates = [
   { date: '2027-01-04', isDemo: true, note: 'Tanggal contoh, bukan ketersediaan nyata.' },
